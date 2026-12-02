@@ -1,0 +1,40 @@
+# Secrets
+.env
+backend/.env
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Local data / artifacts
+data/storage/
+data/reports/*.log
+data/backups/
+data/logs/
+*.log
+
+# Editor / local tooling
+.freebuff/
+.idea/
+.vscode/
+playwright-report/
+test-results/
+# Playwright traces may contain request data; keep them local.
+artifacts/playwright/secure-rag-regression/traces/
+coverage/
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

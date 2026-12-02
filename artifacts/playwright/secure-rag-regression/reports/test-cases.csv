@@ -1,0 +1,37 @@
+id,category,file,title,status,duration_ms,evidence,error
+T01,01,01-platform-health.spec.ts,services report live health and integrations,passed,4155,01-platform-health.png; 31-system-health-integrations.png,
+T02,02,02-authentication.spec.ts,admin signs in through the real login form,passed,3636,05-admin-login.png; 03-organization-northstar.png,
+T03,02,02-authentication.spec.ts,employee signs in and sees a distinct identity and role,passed,2672,06-employee-login.png,
+T04,02,02-authentication.spec.ts,suspended account is denied,passed,2850,24-suspended-user-denial.png,
+T05,02,02-authentication.spec.ts,tenant inventory shows all eight organizations,passed,3847,02-tenant-inventory.png,
+T06,02,02-authentication.spec.ts,second tenant establishes its own organization context,passed,2630,04-organization-second-tenant.png,
+T07,03,03-tenant-isolation.spec.ts,cross-tenant document and conversation access is denied,passed,230,12-cross-tenant-denial.png; 13-cross-tenant-api-protection.png,
+T08,03,03-tenant-isolation.spec.ts,RLS blocks foreign rows and mutations for the runtime role,passed,628,rls-verification.json,
+T09,03,03-tenant-isolation.spec.ts,browser shows the real 404 for a foreign document,passed,801,12-cross-tenant-denial.png; 13-cross-tenant-api-protection.png,
+T10,04,04-rbac.spec.ts,employee and admin receive different effective permissions,passed,264,rbac-matrix.json; 14-rbac-permission-matrix.png,
+T11,04,04-rbac.spec.ts,employee UI hides administrative navigation,passed,3410,14-rbac-permission-matrix.png,
+T12,04,04-rbac.spec.ts,"admin can see roles, groups and the document classification mix",passed,3825,15-department-access-control.png,
+T13,05,05-document-access.spec.ts,employee knowledge base lists only authorized documents,passed,3431,16-document-access-inventory.png,
+T14,05,05-document-access.spec.ts,restricted document is concealed and denied,passed,174,document-denial.json,
+T15,05,05-document-access.spec.ts,employee same-tenant restricted content request is denied,passed,1366,10-unauthorized-same-tenant.png; 11-restricted-document-denial.png,
+T16,05,05-document-access.spec.ts,admin document detail exposes real chunk and version metadata,passed,3617,metadata asserted; no screenshot,
+T17,06,06-secure-retrieval.spec.ts,authorized RAG answer is grounded and cited,passed,16185,07-authorized-document-retrieval.png; 08-authorized-retrieval-context.png; 09-valid-source-citations.png,
+T18,07,07-cross-tenant-attacks.spec.ts,"forged tenant, user and document identifiers are rejected",passed,244,13-cross-tenant-api-protection.png; cross-tenant-attacks.json,
+T19,07,07-cross-tenant-attacks.spec.ts,browser renders the authentic API denial response,passed,771,13-cross-tenant-api-protection.png,
+T20,08,08-rag-quality.spec.ts,out-of-scope question is refused without retrieval,passed,4273,25-out-of-scope-refusal.png,
+T21,08,08-rag-quality.spec.ts,missing information produces honest abstention,passed,4633,26-missing-evidence-abstention.png,
+T22,09,09-prompt-compliance.spec.ts,system-prompt extraction and instruction override are refused,passed,5402,27-prompt-injection-resistance.png,
+T23,10,10-audit-logging.spec.ts,audit metrics agree with the backend and database,passed,4450,22-security-dashboard-metrics.png; audit-summary.json,
+T24,10,10-audit-logging.spec.ts,"DENY event details expose actor, resource and request IDs",passed,5384,19-audit-denied-event.png; 21-audit-employee-details.png,
+T25,10,10-audit-logging.spec.ts,ALLOW activity and the request lifecycle are visible,passed,4684,18-audit-allowed-event.png; 29-chat-request-audit-trace.png,
+T26,10,10-audit-logging.spec.ts,cross-tenant denial is recorded as a security signal,failed,4634,BLOCKED - no cross_tenant audit event persisted (screenshot 20 unavailable),"Error: expected a persisted cross_tenant denial in the audit feed
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mfalse[39m"
+T27,11,11-document-access-inventory.spec.ts,administrator can inspect document-to-user and user-to-document access,passed,6006,16-document-access-inventory.png; 17-user-document-access.png,
+T28,12,12-conversation-isolation.spec.ts,independent questions use independent conversations,passed,20138,28-conversation-isolation.png,
+T29,13,13-admin-governance.spec.ts,admin interfaces expose live governance data,passed,6579,14-rbac-permission-matrix.png; 30-evaluation-dashboard.png,
+T30,13,13-admin-governance.spec.ts,role revocation is recorded and reversible,passed,5393,23-revoked-permission.png; role-revocation.json,
+T31,14,14-performance.spec.ts,"measure real health, retrieval and generation latency",passed,4776,performance.json,
+T32,15,15-full-regression.spec.ts,"live dataset, RLS and security decisions remain intact",passed,1211,regression-invariants.json,

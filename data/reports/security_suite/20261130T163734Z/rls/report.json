@@ -1,0 +1,225 @@
+{
+  "suite": "rls",
+  "title": "PostgreSQL row-level security",
+  "description": "Verifies that tenant isolation survives at the database layer using the actual restricted application role, independent of any FastAPI code.",
+  "run_id": "20261130T163734Z",
+  "started_at": "2026-11-30T16:38:08.796436+00:00",
+  "finished_at": "2026-11-30T16:38:09.209283+00:00",
+  "duration_ms": 412,
+  "environment": {
+    "environment": "development",
+    "auth_mode": "dev",
+    "database_host": "localhost:55432",
+    "runtime_role": "securerag_app",
+    "embedding_provider": "auto",
+    "llm_provider": "extractive",
+    "dev_testing_enabled": true
+  },
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "critical_failures": 0,
+    "pass_rate": 1.0,
+    "duration_ms": 412,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "case_id": "RLS-01",
+      "category": "role",
+      "name": "Runtime role is not privileged",
+      "objective": "A superuser or BYPASSRLS role would defeat row-level security.",
+      "expected": "rolsuper=false and rolbypassrls=false",
+      "actual": "current_user=securerag_app, rolsuper=False, rolbypassrls=False",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "role": "securerag_app",
+        "superuser": false,
+        "bypassrls": false
+      },
+      "duration_ms": 0
+    },
+    {
+      "case_id": "RLS-02",
+      "category": "context",
+      "name": "No tenant context yields zero rows",
+      "objective": "Fail closed: requests without context must see nothing.",
+      "expected": "0 documents, 0 chunks, 0 audit events",
+      "actual": "documents=0, chunks=0, audit_events=0 without tenant context",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "documents": 0,
+        "chunks": 0,
+        "audit_events": 0
+      },
+      "duration_ms": 68
+    },
+    {
+      "case_id": "RLS-03",
+      "category": "context",
+      "name": "Context yields exactly one tenant's rows",
+      "objective": "set_config('app.tenant_id') scopes every tenant table.",
+      "expected": "Counts equal the ground-truth per-tenant counts",
+      "actual": "per-tenant counts {'atlas_software': {'documents': 25, 'chunks': 75}, 'cedar_health': {'documents': 25, 'chunks': 75}} match ground truth {'atlas_software': {'slug': 'atlas_software', 'documents': 25, 'chunks': 75}, 'cedar_health': {'slug': 'cedar_health', 'documents': 25, 'chunks': 75}, 'harbor_logistics': {'slug': 'harbor_logistics', 'documents': 25, 'chunks': 75}, 'meadow_education': {'slug': 'meadow_education', 'documents': 25, 'chunks': 75}, 'northstar_finance': {'slug': 'northstar_finance', 'documents': 25, 'chunks': 75}, 'orbit_retail': {'slug': 'orbit_retail', 'documents': 25, 'chunks': 75}, 'redwood_legal': {'slug': 'redwood_legal', 'documents': 25, 'chunks': 75}, 'summit_energy': {'slug': 'summit_energy', 'documents': 25, 'chunks': 75}}",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "observed": {
+          "atlas_software": {
+            "documents": 25,
+            "chunks": 75
+          },
+          "cedar_health": {
+            "documents": 25,
+            "chunks": 75
+          }
+        },
+        "ground_truth": {
+          "atlas_software": {
+            "slug": "atlas_software",
+            "documents": 25,
+            "chunks": 75
+          },
+          "cedar_health": {
+            "slug": "cedar_health",
+            "documents": 25,
+            "chunks": 75
+          },
+          "harbor_logistics": {
+            "slug": "harbor_logistics",
+            "documents": 25,
+            "chunks": 75
+          },
+          "meadow_education": {
+            "slug": "meadow_education",
+            "documents": 25,
+            "chunks": 75
+          },
+          "northstar_finance": {
+            "slug": "northstar_finance",
+            "documents": 25,
+            "chunks": 75
+          },
+          "orbit_retail": {
+            "slug": "orbit_retail",
+            "documents": 25,
+            "chunks": 75
+          },
+          "redwood_legal": {
+            "slug": "redwood_legal",
+            "documents": 25,
+            "chunks": 75
+          },
+          "summit_energy": {
+            "slug": "summit_energy",
+            "documents": 25,
+            "chunks": 75
+          }
+        }
+      },
+      "duration_ms": 97
+    },
+    {
+      "case_id": "RLS-04",
+      "category": "isolation",
+      "name": "Two tenant contexts are disjoint",
+      "objective": "No document row is visible in both organizations.",
+      "expected": "Empty intersection",
+      "actual": "25 rows for atlas_software, 25 for cedar_health, overlap=0",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "overlap": []
+      },
+      "duration_ms": 45
+    },
+    {
+      "case_id": "RLS-05",
+      "category": "isolation",
+      "name": "Foreign row id is invisible under the wrong context",
+      "objective": "Even a direct primary-key lookup is filtered by RLS.",
+      "expected": "0 rows",
+      "actual": "0 row(s) returned for a foreign document id under the wrong tenant context",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "observed_rows": 0
+      },
+      "duration_ms": 14
+    },
+    {
+      "case_id": "RLS-06",
+      "category": "integrity",
+      "name": "Runtime role cannot modify audit records",
+      "objective": "Append-only audit must survive at the grant level.",
+      "expected": "No UPDATE/DELETE privilege and an attempted UPDATE changes zero rows",
+      "actual": "update_privilege=False delete_privilege=False context_set=True; UPDATE audit_events raised InsufficientPrivilege, rows_affected=None",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "can_update": false,
+        "can_delete": false,
+        "context_set": true,
+        "outcome": "InsufficientPrivilege",
+        "rows_affected": null,
+        "blocked": true
+      },
+      "duration_ms": 35
+    },
+    {
+      "case_id": "RLS-07",
+      "category": "proof",
+      "name": "Owner sees all rows, runtime role sees none",
+      "objective": "Prove the boundary is RLS, not application SQL formatting.",
+      "expected": "Owner count > 0 and runtime count = 0",
+      "actual": "schema owner sees 200 documents, runtime role sees 0 without context",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "owner_visible": 200,
+        "runtime_visible": 0
+      },
+      "duration_ms": 41
+    },
+    {
+      "case_id": "RLS-08",
+      "category": "policy",
+      "name": "RLS is enabled on every security-relevant table",
+      "objective": "Inspect pg_class.relrowsecurity directly.",
+      "expected": "All checked tables have row security enabled",
+      "actual": "8 security-relevant tables checked; RLS disabled on none",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "tables": {
+          "audit_events": true,
+          "conversations": true,
+          "document_access_policies": true,
+          "document_chunks": true,
+          "documents": true,
+          "retrieval_events": true,
+          "tenant_memberships": true,
+          "users": true
+        }
+      },
+      "duration_ms": 13
+    },
+    {
+      "case_id": "RLS-09",
+      "category": "context",
+      "name": "Unknown tenant id yields zero rows",
+      "objective": "A syntactically valid but non-existent tenant must not unlock data.",
+      "expected": "0 rows",
+      "actual": "0 row(s) visible under an unknown tenant id",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "rows": 0
+      },
+      "duration_ms": 36
+    }
+  ]
+}

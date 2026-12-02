@@ -1,0 +1,9 @@
+tenant_name,tenant_id,slug,users,active_memberships,documents,chunks,public_internal,internal,confidential,restricted,groups,role_assignments,document_acl_records
+AtlasWorks Software,836a315e-6377-45eb-8f0b-de3819794d30,atlas_software,20,20,25,75,6,7,6,6,9,20,25
+Cedarline Health Network,aa1a1073-5be7-45b3-ab0a-61cdde05294e,cedar_health,20,20,25,75,6,7,6,6,9,20,25
+HarborPoint Logistics,736904c9-2a03-4441-a195-6f13246815e7,harbor_logistics,20,20,25,75,7,6,6,6,9,20,25
+Meadowbrook Learning,0554efcb-96ad-4a3f-a82a-e3bed906e65e,meadow_education,20,20,25,75,6,6,7,6,9,20,25
+Northstar Financial Group,6155ceb1-1245-49bb-9742-1050e9e426ae,northstar_finance,20,20,25,75,7,6,6,6,9,20,25
+Orbit Retail Holdings,e05caa8c-57a1-4850-bd54-56074a71cdd5,orbit_retail,20,20,25,75,6,6,7,6,9,20,25
+Redwood & Finch Legal,05485e78-459f-47ff-b3c8-ede121836e65,redwood_legal,20,20,25,75,6,6,6,7,9,20,25
+SummitGrid Energy,9b82b6d0-c105-475a-b6bc-3fc75cb5a822,summit_energy,20,20,25,75,6,6,6,7,9,20,25

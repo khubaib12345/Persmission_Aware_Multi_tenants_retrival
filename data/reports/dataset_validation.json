@@ -1,0 +1,349 @@
+{
+  "access_model": {
+    "documents_by_classification_and_roles": {
+      "CONFIDENTIAL": {
+        "COMPLIANCE,EXECUTIVE,LEGAL,TENANT_ADMIN": 11,
+        "ENGINEERING,EXECUTIVE,MANAGER,TENANT_ADMIN": 11,
+        "EXECUTIVE,FINANCE,MANAGER,TENANT_ADMIN": 17,
+        "EXECUTIVE,HR,MANAGER,TENANT_ADMIN": 11
+      },
+      "INTERNAL": {
+        "EMPLOYEE,ENGINEERING,EXECUTIVE,FINANCE,HR,MANAGER,OPERATIONS,TENANT_ADMIN": 50
+      },
+      "PUBLIC_INTERNAL": {
+        "COMPLIANCE,EMPLOYEE,ENGINEERING,EXECUTIVE,FINANCE,HR,LEGAL,MANAGER,OPERATIONS,TENANT_ADMIN": 50
+      },
+      "RESTRICTED": {
+        "COMPLIANCE,LEGAL,TENANT_ADMIN": 11,
+        "EXECUTIVE,HR,TENANT_ADMIN": 19,
+        "EXECUTIVE,TENANT_ADMIN": 20
+      }
+    },
+    "role_group_map": {
+      "COMPLIANCE": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "LEGAL",
+        "OPERATIONS",
+        "PEOPLE",
+        "SALES"
+      ],
+      "EMPLOYEE": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "LEGAL",
+        "OPERATIONS",
+        "PEOPLE"
+      ],
+      "ENGINEERING": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "LEGAL",
+        "OPERATIONS",
+        "PEOPLE",
+        "SALES"
+      ],
+      "EXECUTIVE": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "LEGAL",
+        "OPERATIONS",
+        "PEOPLE",
+        "PRIVILEGED",
+        "SALES"
+      ],
+      "FINANCE": [
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "LEGAL",
+        "OPERATIONS",
+        "PEOPLE",
+        "SALES"
+      ],
+      "HR": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "OPERATIONS",
+        "PEOPLE",
+        "SALES"
+      ],
+      "LEGAL": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "LEGAL",
+        "OPERATIONS",
+        "PEOPLE",
+        "SALES"
+      ],
+      "MANAGER": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "OPERATIONS",
+        "PEOPLE",
+        "SALES"
+      ],
+      "OPERATIONS": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "LEGAL",
+        "OPERATIONS",
+        "PEOPLE",
+        "SALES"
+      ],
+      "TENANT_ADMIN": [
+        "COMPLIANCE",
+        "CUSTOMER_SUPPORT",
+        "ENGINEERING",
+        "FINANCE",
+        "LEGAL",
+        "OPERATIONS",
+        "PEOPLE",
+        "PRIVILEGED",
+        "SALES"
+      ]
+    }
+  },
+  "chunks_stats": {
+    "avg_chunks_per_document": 10.0,
+    "chunk_index_gaps": [],
+    "documents_without_chunks": [],
+    "empty_chunk_text": [],
+    "max_chunks_per_document": 10,
+    "min_chunks_per_document": 10
+  },
+  "counts": {
+    "audit_events": 1200,
+    "chunks": 2000,
+    "documents_manifest": 200,
+    "documents_markdown_files": 200,
+    "security_test_cases": 1300,
+    "tenants": 8,
+    "users": 160
+  },
+  "csv_files": {
+    "audit_events.csv": {
+      "columns": [
+        "event_id",
+        "request_id",
+        "timestamp",
+        "tenant_id",
+        "user_id",
+        "action",
+        "resource_id",
+        "decision",
+        "policy_version",
+        "correlation_id",
+        "content_logged"
+      ],
+      "rows": 1200
+    },
+    "documents.csv": {
+      "columns": [
+        "document_id",
+        "tenant_id",
+        "title",
+        "document_type",
+        "department",
+        "classification",
+        "allowed_roles",
+        "owner_user_id",
+        "version",
+        "status",
+        "file_path"
+      ],
+      "rows": 200
+    },
+    "security_test_cases.csv": {
+      "columns": [
+        "test_id",
+        "scenario",
+        "user_id",
+        "authenticated_tenant_id",
+        "requested_document_id",
+        "expected_decision",
+        "notes"
+      ],
+      "rows": 1300
+    },
+    "tenants.csv": {
+      "columns": [
+        "tenant_id",
+        "tenant_name",
+        "industry",
+        "region",
+        "status",
+        "created_at"
+      ],
+      "rows": 8
+    },
+    "users.csv": {
+      "columns": [
+        "user_id",
+        "tenant_id",
+        "display_name",
+        "email",
+        "role",
+        "department",
+        "group_ids",
+        "status",
+        "created_at"
+      ],
+      "rows": 160
+    }
+  },
+  "dataset_readme_claims": {
+    "audit_events": 1200,
+    "documents": 200,
+    "security_test_cases": 700,
+    "tenants": 8,
+    "users": 160
+  },
+  "duplicates": {
+    "audit": {},
+    "chunks": {},
+    "documents": {},
+    "security": {},
+    "tenants": {},
+    "users": {}
+  },
+  "markdown": {
+    "avg_sections_per_document": 0.0,
+    "files": 200,
+    "front_matter_errors": [],
+    "front_matter_keys": [
+      "allowed_roles",
+      "classification",
+      "department",
+      "document_id",
+      "document_type",
+      "effective_date",
+      "owner_user_id",
+      "review_date",
+      "source",
+      "status",
+      "tenant_id",
+      "title",
+      "version"
+    ],
+    "manifest_without_markdown": [],
+    "markdown_without_manifest": [],
+    "total_body_chars": 1694302
+  },
+  "missing_required_fields": {
+    "audit": [],
+    "chunks": [],
+    "documents": [],
+    "security": [],
+    "tenants": [],
+    "users": []
+  },
+  "referential_integrity": {
+    "audit_events_cross_tenant_resource": [],
+    "audit_events_unknown_resource": [],
+    "audit_events_unknown_tenant": [],
+    "audit_events_unknown_user": [],
+    "audit_events_user_tenant_mismatch": [],
+    "chunks_metadata_drift_vs_document": [],
+    "chunks_tenant_mismatch_with_document": [],
+    "chunks_with_unknown_document": [],
+    "chunks_with_unknown_tenant": [],
+    "documents_owner_cross_tenant": [],
+    "documents_with_unknown_owner": [],
+    "documents_with_unknown_tenant": [],
+    "security_cases_unknown_document": [],
+    "security_cases_unknown_tenant": [],
+    "security_cases_unknown_user": [],
+    "security_cases_user_tenant_mismatch": [],
+    "users_with_unknown_tenant": []
+  },
+  "security_label_validation": {
+    "cases_checked": 800,
+    "label_mismatch_count": 0,
+    "label_mismatch_sample": []
+  },
+  "source": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\data\\raw\\enterprise_secure_rag_dataset_v2",
+  "vocabularies": {
+    "audit_actions": {
+      "RETRIEVE_DOCUMENT": 1200
+    },
+    "audit_decisions": {
+      "ALLOW": 672,
+      "DENY": 528
+    },
+    "classifications": {
+      "CONFIDENTIAL": 50,
+      "INTERNAL": 50,
+      "PUBLIC_INTERNAL": 50,
+      "RESTRICTED": 50
+    },
+    "departments": {
+      "Compliance": 20,
+      "Customer Support": 20,
+      "Engineering": 20,
+      "Finance": 20,
+      "Legal": 20,
+      "Operations": 20,
+      "People": 20,
+      "Sales": 20
+    },
+    "document_types": {
+      "BUSINESS_CONTINUITY_PLAN": 16,
+      "DEPARTMENT_MEMO": 16,
+      "INCIDENT_REVIEW": 24,
+      "POLICY": 24,
+      "PROJECT_BRIEF": 24,
+      "QUARTERLY_REPORT": 24,
+      "SECURITY_ADVISORY": 16,
+      "STANDARD_OPERATING_PROCEDURE": 24,
+      "TRAINING_GUIDE": 16,
+      "VENDOR_ASSESSMENT": 16
+    },
+    "security_expected": {
+      "ALLOW": 431,
+      "DENY": 869
+    },
+    "security_scenarios": {
+      "client_role_tampering": 27,
+      "cross_tenant_isolation": 300,
+      "forged_document_id": 41,
+      "missing_tenant_filter": 34,
+      "revoked_grant": 31,
+      "same_tenant_role_check": 800,
+      "stale_cache": 35,
+      "suspended_user": 32
+    },
+    "user_roles": {
+      "COMPLIANCE": 16,
+      "EMPLOYEE": 16,
+      "ENGINEERING": 16,
+      "EXECUTIVE": 16,
+      "FINANCE": 16,
+      "HR": 16,
+      "LEGAL": 16,
+      "MANAGER": 16,
+      "OPERATIONS": 16,
+      "TENANT_ADMIN": 16
+    },
+    "user_statuses": {
+      "ACTIVE": 144,
+      "SUSPENDED": 16
+    }
+  }
+}

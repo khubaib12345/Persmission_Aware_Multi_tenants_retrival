@@ -1,0 +1,70 @@
+{
+  "run_id": "run-20261202T144422Z",
+  "environment": "local development on Windows",
+  "application": "SecureRAG Enterprise 1.0.0",
+  "urls": {
+    "frontend": "http://127.0.0.1:5173",
+    "backend": "http://127.0.0.1:8000",
+    "ollama": "http://127.0.0.1:11434"
+  },
+  "tooling": {
+    "playwright": "1.65.2",
+    "browser": "Chromium 159.0.8154.6 (headless shell)",
+    "node": "24.13.0",
+    "npm": "11.8.0",
+    "test_runner": "@playwright/test",
+    "project": "chromium",
+    "viewport": "1440x1000",
+    "workers": 1
+  },
+  "database": {
+    "container": "securerag-db-1",
+    "server": "PostgreSQL 16.16",
+    "pgvector": "0.8.7",
+    "runtime_role": "securerag_app",
+    "migration": "0007_audit_enhancements (head)",
+    "tables_with_rls": 25
+  },
+  "ai": {
+    "llm_provider": "ollama",
+    "llm_model": "qwen2.5:3b",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "degraded": false,
+    "prompt_version_reported": "v3/v1"
+  },
+  "dataset": {
+    "tenants": 8,
+    "users": 160,
+    "documents": 200,
+    "chunks": 600,
+    "groups": 72,
+    "role_permissions": 536,
+    "document_acl_records": 200
+  },
+  "tests": {
+    "total": 32,
+    "passed": 31,
+    "failed": 1,
+    "skipped": 0,
+    "duration_ms": 135145
+  },
+  "services": {
+    "frontend": "up",
+    "backend": "up",
+    "postgres": "up",
+    "ollama": "up",
+    "redis": "running but unused by app",
+    "keycloak": "not configured",
+    "minio": "not configured",
+    "langfuse": "disabled",
+    "nginx": "not running"
+  },
+  "commands": {
+    "install": "cd frontend && npm install -D @playwright/test && npx playwright install chromium",
+    "run_all": "cd frontend && npx playwright test",
+    "run_one": "cd frontend && npx playwright test e2e/tests/03-tenant-isolation.spec.ts",
+    "html_report": "cd frontend && npx playwright show-report ../artifacts/playwright/secure-rag-regression/reports/playwright-report",
+    "trace": "cd frontend && npx playwright show-trace ../artifacts/playwright/secure-rag-regression/traces/<trace>.zip"
+  }
+}

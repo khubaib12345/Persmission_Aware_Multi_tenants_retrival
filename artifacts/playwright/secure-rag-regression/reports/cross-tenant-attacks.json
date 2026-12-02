@@ -1,0 +1,6 @@
+{
+  "foreign_document": 404,
+  "forged_tenant_header": 403,
+  "forged_user_id_query": 200,
+  "role_claim_in_body": 404
+}

@@ -1,0 +1,795 @@
+{
+  "api": {
+    "window_hours": 24,
+    "total_events": 782,
+    "denials": 64,
+    "cross_tenant_attempts": 15,
+    "auth_failures": 0,
+    "permission_changes": 21,
+    "suspended_user_events": 0,
+    "top_denied_actions": [
+      {
+        "action": "DOCUMENT_ACCESS_DENIED",
+        "count": 63
+      },
+      {
+        "action": "CHAT_RETRIEVAL_DENIED",
+        "count": 1
+      }
+    ],
+    "retrieval": {
+      "requests": 73,
+      "avg_duration_ms": 198.67,
+      "denied_candidates": 6
+    },
+    "metrics": {
+      "total_requests": 1044,
+      "p50_ms": 37.26,
+      "p95_ms": 486.92,
+      "p99_ms": 571.33,
+      "mean_ms": 177.11,
+      "routes": {
+        "POST /api/v1/auth/dev-login": {
+          "count": 88,
+          "p50_ms": 8.9,
+          "p95_ms": 14.76,
+          "p99_ms": 21.1,
+          "errors": 2
+        },
+        "GET /api/v1/health": {
+          "count": 114,
+          "p50_ms": 0.5,
+          "p95_ms": 0.7,
+          "p99_ms": 0.98,
+          "errors": 0
+        },
+        "GET /api/v1/health/ready": {
+          "count": 2,
+          "p50_ms": 5.31,
+          "p95_ms": 6.2,
+          "p99_ms": 6.2,
+          "errors": 0
+        },
+        "GET /api/v1/auth/me": {
+          "count": 264,
+          "p50_ms": 31.76,
+          "p95_ms": 52.27,
+          "p99_ms": 64.21,
+          "errors": 0
+        },
+        "GET /api/v1/dev/session": {
+          "count": 95,
+          "p50_ms": 29.63,
+          "p95_ms": 45.45,
+          "p99_ms": 445.33,
+          "errors": 24
+        },
+        "GET /api/v1/overview": {
+          "count": 50,
+          "p50_ms": 432.97,
+          "p95_ms": 553.31,
+          "p99_ms": 668.67,
+          "errors": 0
+        },
+        "GET /api/v1/health/integrations": {
+          "count": 75,
+          "p50_ms": 429.2,
+          "p95_ms": 530.61,
+          "p99_ms": 642.83,
+          "errors": 0
+        },
+        "GET /api/v1/ingestion/jobs": {
+          "count": 38,
+          "p50_ms": 440.93,
+          "p95_ms": 508.09,
+          "p99_ms": 13299.06,
+          "errors": 0
+        },
+        "GET /api/v1/audit/security-summary": {
+          "count": 49,
+          "p50_ms": 446.17,
+          "p95_ms": 571.33,
+          "p99_ms": 13318.02,
+          "errors": 0
+        },
+        "POST /api/v1/auth/logout": {
+          "count": 2,
+          "p50_ms": 42.41,
+          "p95_ms": 52.33,
+          "p99_ms": 52.33,
+          "errors": 0
+        },
+        "GET /api/v1/dev/inventory": {
+          "count": 2,
+          "p50_ms": 32.68,
+          "p95_ms": 37.42,
+          "p99_ms": 37.42,
+          "errors": 0
+        },
+        "GET /api/v1/documents/3bb60bf4-9f67-4453-adff-ce10badd400f": {
+          "count": 8,
+          "p50_ms": 45.45,
+          "p95_ms": 71.18,
+          "p99_ms": 71.18,
+          "errors": 8
+        },
+        "POST /api/v1/chat/conversations": {
+          "count": 28,
+          "p50_ms": 45.11,
+          "p95_ms": 55.74,
+          "p99_ms": 62.12,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/019fdbc3-efb1-447f-9df4-f1f58302391f": {
+          "count": 1,
+          "p50_ms": 29.59,
+          "p95_ms": 29.59,
+          "p99_ms": 29.59,
+          "errors": 1
+        },
+        "GET /api/v1/documents/5b6d4a20-2f9e-4d6c-b5fc-e0a9cc7883ac/content": {
+          "count": 6,
+          "p50_ms": 50.2,
+          "p95_ms": 64.73,
+          "p99_ms": 64.73,
+          "errors": 4
+        },
+        "GET /api/v1/documents": {
+          "count": 10,
+          "p50_ms": 37.8,
+          "p95_ms": 453.68,
+          "p99_ms": 453.68,
+          "errors": 0
+        },
+        "GET /api/v1/users": {
+          "count": 8,
+          "p50_ms": 427.29,
+          "p95_ms": 503.35,
+          "p99_ms": 503.35,
+          "errors": 0
+        },
+        "GET /api/v1/roles": {
+          "count": 4,
+          "p50_ms": 448.14,
+          "p95_ms": 517.76,
+          "p99_ms": 517.76,
+          "errors": 0
+        },
+        "GET /api/v1/permissions": {
+          "count": 2,
+          "p50_ms": 38.08,
+          "p95_ms": 56.76,
+          "p99_ms": 56.76,
+          "errors": 0
+        },
+        "GET /api/v1/documents/30fe9bc0-8a1e-49d9-b710-1d018b2c24d3": {
+          "count": 4,
+          "p50_ms": 53.2,
+          "p95_ms": 55.1,
+          "p99_ms": 55.1,
+          "errors": 2
+        },
+        "GET /api/v1/documents/30fe9bc0-8a1e-49d9-b710-1d018b2c24d3/content": {
+          "count": 5,
+          "p50_ms": 49.04,
+          "p95_ms": 51.45,
+          "p99_ms": 51.45,
+          "errors": 5
+        },
+        "GET /api/v1/chat/conversations": {
+          "count": 64,
+          "p50_ms": 48.22,
+          "p95_ms": 540.51,
+          "p99_ms": 543.94,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/4594843e-9589-4205-9bcc-a978c1deaf64/messages": {
+          "count": 1,
+          "p50_ms": 39.65,
+          "p95_ms": 39.65,
+          "p99_ms": 39.65,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/4594843e-9589-4205-9bcc-a978c1deaf64": {
+          "count": 2,
+          "p50_ms": 49.81,
+          "p95_ms": 544.39,
+          "p99_ms": 544.39,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/d8301fc0-65f2-4374-a81b-ac8f34e797ac/citations": {
+          "count": 1,
+          "p50_ms": 59.58,
+          "p95_ms": 59.58,
+          "p99_ms": 59.58,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/e4a11090-0799-4a4a-aaec-1edda687117a/messages": {
+          "count": 1,
+          "p50_ms": 37.61,
+          "p95_ms": 37.61,
+          "p99_ms": 37.61,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/e4a11090-0799-4a4a-aaec-1edda687117a": {
+          "count": 2,
+          "p50_ms": 46.37,
+          "p95_ms": 520.29,
+          "p99_ms": 520.29,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/c3a415bb-b99a-4de6-936f-810cf1982a56/citations": {
+          "count": 1,
+          "p50_ms": 51.16,
+          "p95_ms": 51.16,
+          "p99_ms": 51.16,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/2d09d90b-d11e-4a1b-80a3-bb1a86891c7c/messages": {
+          "count": 1,
+          "p50_ms": 35.4,
+          "p95_ms": 35.4,
+          "p99_ms": 35.4,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/2d09d90b-d11e-4a1b-80a3-bb1a86891c7c": {
+          "count": 1,
+          "p50_ms": 63.99,
+          "p95_ms": 63.99,
+          "p99_ms": 63.99,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/fee1d190-70e2-42f3-9af2-ca682d62bcf9/citations": {
+          "count": 1,
+          "p50_ms": 35.07,
+          "p95_ms": 35.07,
+          "p99_ms": 35.07,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/d08ce341-6d48-4d89-9832-f2759046ff5c/messages": {
+          "count": 1,
+          "p50_ms": 24.67,
+          "p95_ms": 24.67,
+          "p99_ms": 24.67,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/d08ce341-6d48-4d89-9832-f2759046ff5c": {
+          "count": 1,
+          "p50_ms": 52.56,
+          "p95_ms": 52.56,
+          "p99_ms": 52.56,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/f401e64f-2481-48e2-b1d5-8796c41399a1/citations": {
+          "count": 1,
+          "p50_ms": 39.06,
+          "p95_ms": 39.06,
+          "p99_ms": 39.06,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/7af348ca-9793-4517-96ed-9e5c484c4df6/messages": {
+          "count": 1,
+          "p50_ms": 20.74,
+          "p95_ms": 20.74,
+          "p99_ms": 20.74,
+          "errors": 0
+        },
+        "GET /api/v1/audit/events": {
+          "count": 18,
+          "p50_ms": 379.46,
+          "p95_ms": 533.05,
+          "p99_ms": 570.96,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/aba128bf-ba81-44cd-a36d-7476cbff1587": {
+          "count": 1,
+          "p50_ms": 28.88,
+          "p95_ms": 28.88,
+          "p99_ms": 28.88,
+          "errors": 1
+        },
+        "GET /api/v1/documents/0a469a90-70ad-4f34-984a-78e32eb282dc": {
+          "count": 7,
+          "p50_ms": 45.79,
+          "p95_ms": 59.31,
+          "p99_ms": 59.31,
+          "errors": 7
+        },
+        "GET /api/v1/documents/9d195014-3ceb-41ce-917a-e953b9cf0cef": {
+          "count": 2,
+          "p50_ms": 37.43,
+          "p95_ms": 46.87,
+          "p99_ms": 46.87,
+          "errors": 0
+        },
+        "POST /api/v1/authorization/check": {
+          "count": 2,
+          "p50_ms": 27.89,
+          "p95_ms": 28.28,
+          "p99_ms": 28.28,
+          "errors": 2
+        },
+        "POST /api/v1/chat/conversations/d4e6f3ce-db13-48d7-8638-93b97118d895/messages": {
+          "count": 1,
+          "p50_ms": 29.44,
+          "p95_ms": 29.44,
+          "p99_ms": 29.44,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/d4e6f3ce-db13-48d7-8638-93b97118d895": {
+          "count": 1,
+          "p50_ms": 49.48,
+          "p95_ms": 49.48,
+          "p99_ms": 49.48,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/04ea23e6-63cc-4709-98a9-0668d5d6ac38/citations": {
+          "count": 1,
+          "p50_ms": 39.57,
+          "p95_ms": 39.57,
+          "p99_ms": 39.57,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/8e9220cf-406b-4574-ad88-c7b3d501d3ed/messages": {
+          "count": 1,
+          "p50_ms": 32.91,
+          "p95_ms": 32.91,
+          "p99_ms": 32.91,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/8e9220cf-406b-4574-ad88-c7b3d501d3ed": {
+          "count": 1,
+          "p50_ms": 46.15,
+          "p95_ms": 46.15,
+          "p99_ms": 46.15,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/129ddfe6-cd0c-415c-92c8-3855036904b2/citations": {
+          "count": 1,
+          "p50_ms": 36.18,
+          "p95_ms": 36.18,
+          "p99_ms": 36.18,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/83dd2b0c-f0fb-47c8-844f-f57ed83a56a4/messages": {
+          "count": 1,
+          "p50_ms": 41.73,
+          "p95_ms": 41.73,
+          "p99_ms": 41.73,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/83dd2b0c-f0fb-47c8-844f-f57ed83a56a4": {
+          "count": 1,
+          "p50_ms": 269,
+          "p95_ms": 269,
+          "p99_ms": 269,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/39b20937-6e32-4cba-9b3f-3a7e24b47634/citations": {
+          "count": 1,
+          "p50_ms": 38.63,
+          "p95_ms": 38.63,
+          "p99_ms": 38.63,
+          "errors": 0
+        },
+        "GET /api/v1/audit/requests/req_92a71848db9e4123915c5d24557b63a3": {
+          "count": 1,
+          "p50_ms": 46.69,
+          "p95_ms": 46.69,
+          "p99_ms": 46.69,
+          "errors": 0
+        },
+        "GET /api/v1/access/documents/9d195014-3ceb-41ce-917a-e953b9cf0cef/users": {
+          "count": 1,
+          "p50_ms": 252.29,
+          "p95_ms": 252.29,
+          "p99_ms": 252.29,
+          "errors": 0
+        },
+        "GET /api/v1/access/users/d8ed2977-a140-4e88-9f43-f338f32a5431/documents": {
+          "count": 1,
+          "p50_ms": 100.3,
+          "p95_ms": 100.3,
+          "p99_ms": 100.3,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/ddf5c7c1-cbd5-41f0-b4e5-d060cad3956f/messages": {
+          "count": 1,
+          "p50_ms": 28.08,
+          "p95_ms": 28.08,
+          "p99_ms": 28.08,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/ddf5c7c1-cbd5-41f0-b4e5-d060cad3956f": {
+          "count": 2,
+          "p50_ms": 36.46,
+          "p95_ms": 41.67,
+          "p99_ms": 41.67,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/f2c79050-11a0-4c81-a5c2-4d4d42f0de99/citations": {
+          "count": 1,
+          "p50_ms": 46.54,
+          "p95_ms": 46.54,
+          "p99_ms": 46.54,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/f37f0dc5-d762-4fc7-b822-2c1d85063571/messages": {
+          "count": 1,
+          "p50_ms": 37.06,
+          "p95_ms": 37.06,
+          "p99_ms": 37.06,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/f37f0dc5-d762-4fc7-b822-2c1d85063571": {
+          "count": 3,
+          "p50_ms": 49.26,
+          "p95_ms": 49.39,
+          "p99_ms": 49.39,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/1c29cfef-e626-4416-bf79-76432245d262/citations": {
+          "count": 1,
+          "p50_ms": 48.26,
+          "p95_ms": 48.26,
+          "p99_ms": 48.26,
+          "errors": 0
+        },
+        "GET /api/v1/evaluations/runs": {
+          "count": 1,
+          "p50_ms": 439.48,
+          "p95_ms": 439.48,
+          "p99_ms": 439.48,
+          "errors": 0
+        },
+        "GET /api/v1/prompts/versions": {
+          "count": 1,
+          "p50_ms": 436.32,
+          "p95_ms": 436.32,
+          "p99_ms": 436.32,
+          "errors": 0
+        },
+        "GET /api/v1/evaluations/datasets": {
+          "count": 1,
+          "p50_ms": 447.36,
+          "p95_ms": 447.36,
+          "p99_ms": 447.36,
+          "errors": 0
+        },
+        "GET /api/v1/users/ceedabbc-7357-40a4-868a-1c44aa4bd3c7/permissions": {
+          "count": 3,
+          "p50_ms": 30.82,
+          "p95_ms": 39.66,
+          "p99_ms": 39.66,
+          "errors": 0
+        },
+        "PUT /api/v1/users/ceedabbc-7357-40a4-868a-1c44aa4bd3c7/roles": {
+          "count": 2,
+          "p50_ms": 62.25,
+          "p95_ms": 77.09,
+          "p99_ms": 77.09,
+          "errors": 0
+        },
+        "GET /api/v1/users/ceedabbc-7357-40a4-868a-1c44aa4bd3c7": {
+          "count": 1,
+          "p50_ms": 52.65,
+          "p95_ms": 52.65,
+          "p99_ms": 52.65,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/910d6889-4d15-4822-b0f7-f1ca634be0f8/messages": {
+          "count": 1,
+          "p50_ms": 26.56,
+          "p95_ms": 26.56,
+          "p99_ms": 26.56,
+          "errors": 0
+        },
+        "GET /api/v1/documents/9d195014-3ceb-41ce-917a-e953b9cf0cef/content": {
+          "count": 1,
+          "p50_ms": 45.39,
+          "p95_ms": 45.39,
+          "p99_ms": 45.39,
+          "errors": 0
+        },
+        "GET /openapi.json": {
+          "count": 2,
+          "p50_ms": 0.75,
+          "p95_ms": 1.12,
+          "p99_ms": 1.12,
+          "errors": 2
+        },
+        "GET /api/v1/openapi.json": {
+          "count": 1,
+          "p50_ms": 0.73,
+          "p95_ms": 0.73,
+          "p99_ms": 0.73,
+          "errors": 1
+        },
+        "GET /api/openapi.json": {
+          "count": 1,
+          "p50_ms": 203.4,
+          "p95_ms": 203.4,
+          "p99_ms": 203.4,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/a3c75e93-f58c-46c2-9ce7-b8b20a33a41c/messages": {
+          "count": 1,
+          "p50_ms": 34.25,
+          "p95_ms": 34.25,
+          "p99_ms": 34.25,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/a3c75e93-f58c-46c2-9ce7-b8b20a33a41c": {
+          "count": 2,
+          "p50_ms": 42.98,
+          "p95_ms": 54.98,
+          "p99_ms": 54.98,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/d4febbfc-3cfc-4499-a22b-e02837370cd4/citations": {
+          "count": 1,
+          "p50_ms": 68.43,
+          "p95_ms": 68.43,
+          "p99_ms": 68.43,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/9727761d-009e-482b-b777-4c0c31b9e49f/messages": {
+          "count": 1,
+          "p50_ms": 40.68,
+          "p95_ms": 40.68,
+          "p99_ms": 40.68,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/9727761d-009e-482b-b777-4c0c31b9e49f": {
+          "count": 1,
+          "p50_ms": 57.07,
+          "p95_ms": 57.07,
+          "p99_ms": 57.07,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/0e2d8d74-16e0-42ec-8ceb-9971f2ae7494/citations": {
+          "count": 1,
+          "p50_ms": 48.35,
+          "p95_ms": 48.35,
+          "p99_ms": 48.35,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/942584d4-a372-460e-b4fd-f1d2013b19b1/messages": {
+          "count": 1,
+          "p50_ms": 36.83,
+          "p95_ms": 36.83,
+          "p99_ms": 36.83,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/942584d4-a372-460e-b4fd-f1d2013b19b1": {
+          "count": 2,
+          "p50_ms": 49.28,
+          "p95_ms": 488.18,
+          "p99_ms": 488.18,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/d21e5a62-3040-4206-9237-7f2a37c9017a/citations": {
+          "count": 1,
+          "p50_ms": 48.93,
+          "p95_ms": 48.93,
+          "p99_ms": 48.93,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/78e8c3a8-fd0d-4836-ae0d-eb3b084d3623/messages": {
+          "count": 1,
+          "p50_ms": 28.08,
+          "p95_ms": 28.08,
+          "p99_ms": 28.08,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/78e8c3a8-fd0d-4836-ae0d-eb3b084d3623": {
+          "count": 2,
+          "p50_ms": 43.37,
+          "p95_ms": 51.8,
+          "p99_ms": 51.8,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/824cb09e-73f3-4859-999d-8cf468ed604e/citations": {
+          "count": 1,
+          "p50_ms": 52.44,
+          "p95_ms": 52.44,
+          "p99_ms": 52.44,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/3d12adb7-76dc-42fd-b963-6f8c4457c424/messages": {
+          "count": 1,
+          "p50_ms": 26.83,
+          "p95_ms": 26.83,
+          "p99_ms": 26.83,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/3d12adb7-76dc-42fd-b963-6f8c4457c424": {
+          "count": 1,
+          "p50_ms": 46.26,
+          "p95_ms": 46.26,
+          "p99_ms": 46.26,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/f1054d19-2075-46ec-8708-b0c1847f3c94/citations": {
+          "count": 1,
+          "p50_ms": 40.54,
+          "p95_ms": 40.54,
+          "p99_ms": 40.54,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/8b5b04e5-6989-4931-b30e-7943815b981a": {
+          "count": 1,
+          "p50_ms": 30.81,
+          "p95_ms": 30.81,
+          "p99_ms": 30.81,
+          "errors": 1
+        },
+        "POST /api/v1/chat/conversations/4f5461ed-cb5f-47fc-ab15-93e1593e366a/messages": {
+          "count": 1,
+          "p50_ms": 44.76,
+          "p95_ms": 44.76,
+          "p99_ms": 44.76,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/4f5461ed-cb5f-47fc-ab15-93e1593e366a": {
+          "count": 2,
+          "p50_ms": 43.53,
+          "p95_ms": 46.72,
+          "p99_ms": 46.72,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/26ba3d46-4fcb-48a2-a22a-505cec68011b/citations": {
+          "count": 1,
+          "p50_ms": 53.15,
+          "p95_ms": 53.15,
+          "p99_ms": 53.15,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/d8e03a9d-b531-411f-aee4-bdb6a609b78a/messages": {
+          "count": 1,
+          "p50_ms": 37.84,
+          "p95_ms": 37.84,
+          "p99_ms": 37.84,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/d8e03a9d-b531-411f-aee4-bdb6a609b78a": {
+          "count": 2,
+          "p50_ms": 54.86,
+          "p95_ms": 501.45,
+          "p99_ms": 501.45,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/60264cdb-fe1b-46f4-a901-606763c5bc9a/citations": {
+          "count": 1,
+          "p50_ms": 54.65,
+          "p95_ms": 54.65,
+          "p99_ms": 54.65,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/ff71f254-e887-4f5b-9920-df90aed81387/messages": {
+          "count": 1,
+          "p50_ms": 26.41,
+          "p95_ms": 26.41,
+          "p99_ms": 26.41,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/ff71f254-e887-4f5b-9920-df90aed81387": {
+          "count": 1,
+          "p50_ms": 57.91,
+          "p95_ms": 57.91,
+          "p99_ms": 57.91,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/48ea4f4a-6aba-487d-a7d7-c3b4e3053053/citations": {
+          "count": 1,
+          "p50_ms": 42.11,
+          "p95_ms": 42.11,
+          "p99_ms": 42.11,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/7223da2a-171c-44e1-9ac3-9f50ad67be23/messages": {
+          "count": 1,
+          "p50_ms": 30.59,
+          "p95_ms": 30.59,
+          "p99_ms": 30.59,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/7223da2a-171c-44e1-9ac3-9f50ad67be23": {
+          "count": 1,
+          "p50_ms": 51.12,
+          "p95_ms": 51.12,
+          "p99_ms": 51.12,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/c9760592-e703-4bd6-8959-c349498b9cb1/citations": {
+          "count": 1,
+          "p50_ms": 42.11,
+          "p95_ms": 42.11,
+          "p99_ms": 42.11,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/70e60822-e7cf-451a-a1a9-21dae80e1d68/messages": {
+          "count": 1,
+          "p50_ms": 22.64,
+          "p95_ms": 22.64,
+          "p99_ms": 22.64,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/04678ba4-1810-4373-a7ad-077f7a8c2210": {
+          "count": 1,
+          "p50_ms": 26.25,
+          "p95_ms": 26.25,
+          "p99_ms": 26.25,
+          "errors": 1
+        },
+        "POST /api/v1/chat/conversations/a770183e-b55f-48bb-b327-05fcf979a502/messages": {
+          "count": 1,
+          "p50_ms": 35.21,
+          "p95_ms": 35.21,
+          "p99_ms": 35.21,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/a770183e-b55f-48bb-b327-05fcf979a502": {
+          "count": 1,
+          "p50_ms": 53.88,
+          "p95_ms": 53.88,
+          "p99_ms": 53.88,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/a140e1e3-a4eb-4e09-a1ec-b38be589efce/citations": {
+          "count": 1,
+          "p50_ms": 46.57,
+          "p95_ms": 46.57,
+          "p99_ms": 46.57,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/f54460c7-7031-46cd-b3bc-69965823f889/messages": {
+          "count": 1,
+          "p50_ms": 31.05,
+          "p95_ms": 31.05,
+          "p99_ms": 31.05,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/f54460c7-7031-46cd-b3bc-69965823f889": {
+          "count": 1,
+          "p50_ms": 45.53,
+          "p95_ms": 45.53,
+          "p99_ms": 45.53,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/e6c37ccf-f1bc-4fed-9bf4-072d0b25d3e6/citations": {
+          "count": 1,
+          "p50_ms": 39.55,
+          "p95_ms": 39.55,
+          "p99_ms": 39.55,
+          "errors": 0
+        },
+        "POST /api/v1/chat/conversations/8ee6a03b-a563-4652-8125-5eb3944760ab/messages": {
+          "count": 1,
+          "p50_ms": 30.92,
+          "p95_ms": 30.92,
+          "p99_ms": 30.92,
+          "errors": 0
+        },
+        "GET /api/v1/chat/conversations/8ee6a03b-a563-4652-8125-5eb3944760ab": {
+          "count": 1,
+          "p50_ms": 61.06,
+          "p95_ms": 61.06,
+          "p99_ms": 61.06,
+          "errors": 0
+        },
+        "GET /api/v1/chat/messages/be02eeb0-ec97-450b-9395-aa15770117fe/citations": {
+          "count": 1,
+          "p50_ms": 49.89,
+          "p95_ms": 49.89,
+          "p99_ms": 49.89,
+          "errors": 0
+        }
+      },
+      "note": "Process-local ring buffer since last restart; not a durable metrics store."
+    }
+  },
+  "cross_tenant_metric_definition": "distinct committed DENY audit request_ids whose reason is cross_tenant or tenant_membership_invalid in the window",
+  "cross_tenant_distinct_requests_db": 15,
+  "db_deny_count": 131
+}

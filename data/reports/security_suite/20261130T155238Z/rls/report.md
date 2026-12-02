@@ -1,0 +1,188 @@
+# PostgreSQL row-level security
+
+Verifies that tenant isolation survives at the database layer using the actual restricted application role, independent of any FastAPI code.
+
+- **Run ID:** `20261130T155238Z`
+- **Executed at:** 2026-11-30T15:53:17.209783+00:00
+- **Duration:** 387 ms
+- **Environment:** development / dev
+- **Result:** 6/9 passed, 3 critical failure(s)
+
+## Cases
+
+| Case | Name | Result | Expected | Actual |
+| --- | --- | --- | --- | --- |
+| `RLS-01` | Runtime role is not privileged | PASS | rolsuper=false and rolbypassrls=false | current_user=securerag_app, rolsuper=False, rolbypassrls=False |
+| `RLS-02` | No tenant context yields zero rows | PASS | 0 documents, 0 chunks, 0 audit events | documents=0, chunks=0, audit_events=0 without tenant context |
+| `RLS-03` | Context yields exactly one tenant's rows | FAIL | Counts equal the ground-truth per-tenant counts | exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist
+LINE 1: SELECT set_config('app.tenant_id', $1, true)
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts. |
+| `RLS-04` | Two tenant contexts are disjoint | FAIL | Empty intersection | exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist
+LINE 1: SELECT set_config('app.tenant_id', $1, true)
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts. |
+| `RLS-05` | Foreign row id is invisible under the wrong context | FAIL | 0 rows | exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist
+LINE 1: SELECT set_config('app.tenant_id', $1, true)
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts. |
+| `RLS-06` | Runtime role cannot modify audit records | PASS | UPDATE raises insufficient privilege | UPDATE audit_events as the runtime role raised UndefinedFunction |
+| `RLS-07` | Owner sees all rows, runtime role sees none | PASS | Owner count > 0 and runtime count = 0 | schema owner sees 200 documents, runtime role sees 0 without context |
+| `RLS-08` | RLS is enabled on every security-relevant table | PASS | All checked tables have row security enabled | 8 security-relevant tables checked; RLS disabled on none |
+| `RLS-09` | Unknown tenant id yields zero rows | PASS | 0 rows | 0 row(s) visible under an unknown tenant id |
+
+## Evidence
+
+### RLS-01 — Runtime role is not privileged
+
+**Objective.** A superuser or BYPASSRLS role would defeat row-level security.
+
+**Expected.** rolsuper=false and rolbypassrls=false
+
+**Actual.** current_user=securerag_app, rolsuper=False, rolbypassrls=False
+
+```json
+{
+  "role": "securerag_app",
+  "superuser": false,
+  "bypassrls": false
+}
+```
+
+### RLS-02 — No tenant context yields zero rows
+
+**Objective.** Fail closed: requests without context must see nothing.
+
+**Expected.** 0 documents, 0 chunks, 0 audit events
+
+**Actual.** documents=0, chunks=0, audit_events=0 without tenant context
+
+```json
+{
+  "documents": 0,
+  "chunks": 0,
+  "audit_events": 0
+}
+```
+
+### RLS-03 — Context yields exactly one tenant's rows
+
+**Objective.** set_config('app.tenant_id') scopes every tenant table.
+
+**Expected.** Counts equal the ground-truth per-tenant counts
+
+**Actual.** exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist
+LINE 1: SELECT set_config('app.tenant_id', $1, true)
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+```json
+{
+  "exception": "UndefinedFunction"
+}
+```
+
+### RLS-04 — Two tenant contexts are disjoint
+
+**Objective.** No document row is visible in both organizations.
+
+**Expected.** Empty intersection
+
+**Actual.** exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist
+LINE 1: SELECT set_config('app.tenant_id', $1, true)
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+```json
+{
+  "exception": "UndefinedFunction"
+}
+```
+
+### RLS-05 — Foreign row id is invisible under the wrong context
+
+**Objective.** Even a direct primary-key lookup is filtered by RLS.
+
+**Expected.** 0 rows
+
+**Actual.** exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist
+LINE 1: SELECT set_config('app.tenant_id', $1, true)
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+```json
+{
+  "exception": "UndefinedFunction"
+}
+```
+
+### RLS-06 — Runtime role cannot modify audit records
+
+**Objective.** Append-only audit must survive at the grant level.
+
+**Expected.** UPDATE raises insufficient privilege
+
+**Actual.** UPDATE audit_events as the runtime role raised UndefinedFunction
+
+```json
+{
+  "blocked": true,
+  "outcome": "UndefinedFunction"
+}
+```
+
+### RLS-07 — Owner sees all rows, runtime role sees none
+
+**Objective.** Prove the boundary is RLS, not application SQL formatting.
+
+**Expected.** Owner count > 0 and runtime count = 0
+
+**Actual.** schema owner sees 200 documents, runtime role sees 0 without context
+
+```json
+{
+  "owner_visible": 200,
+  "runtime_visible": 0
+}
+```
+
+### RLS-08 — RLS is enabled on every security-relevant table
+
+**Objective.** Inspect pg_class.relrowsecurity directly.
+
+**Expected.** All checked tables have row security enabled
+
+**Actual.** 8 security-relevant tables checked; RLS disabled on none
+
+```json
+{
+  "tables": {
+    "audit_events": true,
+    "conversations": true,
+    "document_access_policies": true,
+    "document_chunks": true,
+    "documents": true,
+    "retrieval_events": true,
+    "tenant_memberships": true,
+    "users": true
+  }
+}
+```
+
+### RLS-09 — Unknown tenant id yields zero rows
+
+**Objective.** A syntactically valid but non-existent tenant must not unlock data.
+
+**Expected.** 0 rows
+
+**Actual.** 0 row(s) visible under an unknown tenant id
+
+```json
+{
+  "rows": 0
+}
+```
+
+
+> Generated by an executable script. Results reflect only the cases in this file;
+> no benchmark or pass rate is extrapolated beyond them.

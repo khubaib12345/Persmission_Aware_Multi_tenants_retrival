@@ -1,0 +1,8 @@
+{"tenant_id": "northstar_finance", "tenant_name": "Northstar Financial Group", "industry": "financial_services", "region": "Fictional / test environment", "status": "ACTIVE", "created_at": "2025-01-15T09:00:00Z"}
+{"tenant_id": "cedar_health", "tenant_name": "Cedarline Health Network", "industry": "healthcare", "region": "Fictional / test environment", "status": "ACTIVE", "created_at": "2025-01-15T09:00:00Z"}
+{"tenant_id": "orbit_retail", "tenant_name": "Orbit Retail Holdings", "industry": "retail", "region": "Fictional / test environment", "status": "ACTIVE", "created_at": "2025-01-15T09:00:00Z"}
+{"tenant_id": "summit_energy", "tenant_name": "SummitGrid Energy", "industry": "energy", "region": "Fictional / test environment", "status": "ACTIVE", "created_at": "2025-01-15T09:00:00Z"}
+{"tenant_id": "harbor_logistics", "tenant_name": "HarborPoint Logistics", "industry": "logistics", "region": "Fictional / test environment", "status": "ACTIVE", "created_at": "2025-01-15T09:00:00Z"}
+{"tenant_id": "atlas_software", "tenant_name": "AtlasWorks Software", "industry": "technology", "region": "Fictional / test environment", "status": "ACTIVE", "created_at": "2025-01-15T09:00:00Z"}
+{"tenant_id": "meadow_education", "tenant_name": "Meadowbrook Learning", "industry": "education", "region": "Fictional / test environment", "status": "ACTIVE", "created_at": "2025-01-15T09:00:00Z"}
+{"tenant_id": "redwood_legal", "tenant_name": "Redwood & Finch Legal", "industry": "legal_services", "region": "Fictional / test environment", "status": "ACTIVE", "created_at": "2025-01-15T09:00:00Z"}

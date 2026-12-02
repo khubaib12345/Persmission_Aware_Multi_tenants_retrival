@@ -1,0 +1,9 @@
+tenant_id,tenant_name,industry,region,status,created_at
+northstar_finance,Northstar Financial Group,financial_services,Fictional / test environment,ACTIVE,2025-01-15T09:00:00Z
+cedar_health,Cedarline Health Network,healthcare,Fictional / test environment,ACTIVE,2025-01-15T09:00:00Z
+orbit_retail,Orbit Retail Holdings,retail,Fictional / test environment,ACTIVE,2025-01-15T09:00:00Z
+summit_energy,SummitGrid Energy,energy,Fictional / test environment,ACTIVE,2025-01-15T09:00:00Z
+harbor_logistics,HarborPoint Logistics,logistics,Fictional / test environment,ACTIVE,2025-01-15T09:00:00Z
+atlas_software,AtlasWorks Software,technology,Fictional / test environment,ACTIVE,2025-01-15T09:00:00Z
+meadow_education,Meadowbrook Learning,education,Fictional / test environment,ACTIVE,2025-01-15T09:00:00Z
+redwood_legal,Redwood & Finch Legal,legal_services,Fictional / test environment,ACTIVE,2025-01-15T09:00:00Z

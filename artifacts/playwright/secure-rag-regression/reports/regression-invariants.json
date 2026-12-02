@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "tenants": 8,
+    "users": 160,
+    "documents": 200,
+    "chunks": 600,
+    "groups": 72,
+    "role_permissions": 536,
+    "document_acls": 200
+  },
+  "public_document_status": 200,
+  "confidential_document_status": 404,
+  "foreign_document_status": 404
+}

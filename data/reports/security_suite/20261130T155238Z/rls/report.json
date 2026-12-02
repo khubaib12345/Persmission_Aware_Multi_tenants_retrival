@@ -1,0 +1,170 @@
+{
+  "suite": "rls",
+  "title": "PostgreSQL row-level security",
+  "description": "Verifies that tenant isolation survives at the database layer using the actual restricted application role, independent of any FastAPI code.",
+  "run_id": "20261130T155238Z",
+  "started_at": "2026-11-30T15:53:17.209783+00:00",
+  "finished_at": "2026-11-30T15:53:17.597100+00:00",
+  "duration_ms": 387,
+  "environment": {
+    "environment": "development",
+    "auth_mode": "dev",
+    "database_host": "localhost:55432",
+    "runtime_role": "securerag_app",
+    "embedding_provider": "auto",
+    "llm_provider": "extractive",
+    "dev_testing_enabled": true
+  },
+  "summary": {
+    "total": 9,
+    "passed": 6,
+    "failed": 3,
+    "critical_failures": 3,
+    "pass_rate": 0.6667,
+    "duration_ms": 387,
+    "exit_code": 1
+  },
+  "cases": [
+    {
+      "case_id": "RLS-01",
+      "category": "role",
+      "name": "Runtime role is not privileged",
+      "objective": "A superuser or BYPASSRLS role would defeat row-level security.",
+      "expected": "rolsuper=false and rolbypassrls=false",
+      "actual": "current_user=securerag_app, rolsuper=False, rolbypassrls=False",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "role": "securerag_app",
+        "superuser": false,
+        "bypassrls": false
+      },
+      "duration_ms": 0
+    },
+    {
+      "case_id": "RLS-02",
+      "category": "context",
+      "name": "No tenant context yields zero rows",
+      "objective": "Fail closed: requests without context must see nothing.",
+      "expected": "0 documents, 0 chunks, 0 audit events",
+      "actual": "documents=0, chunks=0, audit_events=0 without tenant context",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "documents": 0,
+        "chunks": 0,
+        "audit_events": 0
+      },
+      "duration_ms": 90
+    },
+    {
+      "case_id": "RLS-03",
+      "category": "context",
+      "name": "Context yields exactly one tenant's rows",
+      "objective": "set_config('app.tenant_id') scopes every tenant table.",
+      "expected": "Counts equal the ground-truth per-tenant counts",
+      "actual": "exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist\nLINE 1: SELECT set_config('app.tenant_id', $1, true)\n               ^\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.",
+      "passed": false,
+      "critical": true,
+      "evidence": {
+        "exception": "UndefinedFunction"
+      },
+      "duration_ms": 40
+    },
+    {
+      "case_id": "RLS-04",
+      "category": "isolation",
+      "name": "Two tenant contexts are disjoint",
+      "objective": "No document row is visible in both organizations.",
+      "expected": "Empty intersection",
+      "actual": "exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist\nLINE 1: SELECT set_config('app.tenant_id', $1, true)\n               ^\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.",
+      "passed": false,
+      "critical": true,
+      "evidence": {
+        "exception": "UndefinedFunction"
+      },
+      "duration_ms": 15
+    },
+    {
+      "case_id": "RLS-05",
+      "category": "isolation",
+      "name": "Foreign row id is invisible under the wrong context",
+      "objective": "Even a direct primary-key lookup is filtered by RLS.",
+      "expected": "0 rows",
+      "actual": "exception: UndefinedFunction: function set_config(unknown, uuid, boolean) does not exist\nLINE 1: SELECT set_config('app.tenant_id', $1, true)\n               ^\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.",
+      "passed": false,
+      "critical": true,
+      "evidence": {
+        "exception": "UndefinedFunction"
+      },
+      "duration_ms": 33
+    },
+    {
+      "case_id": "RLS-06",
+      "category": "integrity",
+      "name": "Runtime role cannot modify audit records",
+      "objective": "Append-only audit must survive at the grant level.",
+      "expected": "UPDATE raises insufficient privilege",
+      "actual": "UPDATE audit_events as the runtime role raised UndefinedFunction",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "blocked": true,
+        "outcome": "UndefinedFunction"
+      },
+      "duration_ms": 14
+    },
+    {
+      "case_id": "RLS-07",
+      "category": "proof",
+      "name": "Owner sees all rows, runtime role sees none",
+      "objective": "Prove the boundary is RLS, not application SQL formatting.",
+      "expected": "Owner count > 0 and runtime count = 0",
+      "actual": "schema owner sees 200 documents, runtime role sees 0 without context",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "owner_visible": 200,
+        "runtime_visible": 0
+      },
+      "duration_ms": 49
+    },
+    {
+      "case_id": "RLS-08",
+      "category": "policy",
+      "name": "RLS is enabled on every security-relevant table",
+      "objective": "Inspect pg_class.relrowsecurity directly.",
+      "expected": "All checked tables have row security enabled",
+      "actual": "8 security-relevant tables checked; RLS disabled on none",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "tables": {
+          "audit_events": true,
+          "conversations": true,
+          "document_access_policies": true,
+          "document_chunks": true,
+          "documents": true,
+          "retrieval_events": true,
+          "tenant_memberships": true,
+          "users": true
+        }
+      },
+      "duration_ms": 29
+    },
+    {
+      "case_id": "RLS-09",
+      "category": "context",
+      "name": "Unknown tenant id yields zero rows",
+      "objective": "A syntactically valid but non-existent tenant must not unlock data.",
+      "expected": "0 rows",
+      "actual": "0 row(s) visible under an unknown tenant id",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "rows": 0
+      },
+      "duration_ms": 32
+    }
+  ]
+}

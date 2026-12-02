@@ -1,0 +1,6 @@
+{
+  "status": 404,
+  "cross_tenant_conversation_events": 0,
+  "classification": "ordinary inaccessible resource; not asserted as cross-tenant attack",
+  "captured_at": "2026-12-02T15:49:19.938Z"
+}

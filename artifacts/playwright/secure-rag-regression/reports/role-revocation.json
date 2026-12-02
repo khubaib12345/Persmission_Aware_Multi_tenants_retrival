@@ -1,0 +1,11 @@
+{
+  "user": "user011@northstar-finance.example.test",
+  "before_permissions": [
+    "documents.read",
+    "documents.read.confidential",
+    "documents.upload"
+  ],
+  "after_permissions": [],
+  "audit_event_count": 20,
+  "restored": false
+}

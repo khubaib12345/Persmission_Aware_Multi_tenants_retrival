@@ -1,0 +1,7 @@
+{
+  "cross_tenant_event_id": "e721e0fc-4665-4c97-9fad-ebd0a37de4a0",
+  "cross_tenant_request_id": "req_4bcc5a282e234ff69accbf29f43ad14f",
+  "cross_tenant_events_persisted": 15,
+  "cross_tenant_summary_count": 15,
+  "cross_tenant_row_visible_in_ui": true
+}

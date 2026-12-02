@@ -1,0 +1,159 @@
+{
+  "suite": "rbac",
+  "title": "Role-based access control",
+  "description": "Generates a permission matrix from PostgreSQL and checks that the live API allows exactly the actions each role is entitled to \u2014 including classification gates and refused privilege escalation.",
+  "run_id": "20261130T155422Z",
+  "started_at": "2026-11-30T15:54:43.173295+00:00",
+  "finished_at": "2026-11-30T15:54:59.261318+00:00",
+  "duration_ms": 16088,
+  "environment": {
+    "environment": "development",
+    "auth_mode": "dev",
+    "database_host": "localhost:55432",
+    "runtime_role": "securerag_app",
+    "embedding_provider": "auto",
+    "llm_provider": "ollama",
+    "dev_testing_enabled": true
+  },
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "critical_failures": 0,
+    "pass_rate": 1.0,
+    "duration_ms": 16088,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "case_id": "RBAC-01",
+      "category": "matrix",
+      "name": "Effective permissions match role_permissions",
+      "objective": "Confirm /auth/me is derived from the database role grants.",
+      "expected": "No identity's permission set differs from its role grants",
+      "actual": "80 identities checked against role_permissions; 0 mismatch(es)",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "identities": 80,
+        "mismatches": []
+      },
+      "duration_ms": 6
+    },
+    {
+      "case_id": "RBAC-02",
+      "category": "endpoint",
+      "name": "users.read gate on /api/v1/users",
+      "objective": "Compare the users.read permission with the live API outcome.",
+      "expected": "200 when entitled, 403 when not",
+      "actual": "48 allowed / 32 denied / 0 mismatch(es) for users.read",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "permission": "users.read",
+        "probe": "GET /api/v1/users?limit=1",
+        "mismatches": []
+      },
+      "duration_ms": 3030
+    },
+    {
+      "case_id": "RBAC-03",
+      "category": "endpoint",
+      "name": "audit.read gate on /api/v1/audit/events",
+      "objective": "Compare the audit.read permission with the live API outcome.",
+      "expected": "200 when entitled, 403 when not",
+      "actual": "32 allowed / 48 denied / 0 mismatch(es) for audit.read",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "permission": "audit.read",
+        "probe": "GET /api/v1/audit/events?limit=1",
+        "mismatches": []
+      },
+      "duration_ms": 2828
+    },
+    {
+      "case_id": "RBAC-04",
+      "category": "endpoint",
+      "name": "retrieval.inspect gate on /api/v1/retrieval/events",
+      "objective": "Compare the retrieval.inspect permission with the live API outcome.",
+      "expected": "200 when entitled, 403 when not",
+      "actual": "32 allowed / 48 denied / 0 mismatch(es) for retrieval.inspect",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "permission": "retrieval.inspect",
+        "probe": "GET /api/v1/retrieval/events?limit=1",
+        "mismatches": []
+      },
+      "duration_ms": 2982
+    },
+    {
+      "case_id": "RBAC-05",
+      "category": "endpoint",
+      "name": "evaluations.read gate on /api/v1/evaluations/datasets",
+      "objective": "Compare the evaluations.read permission with the live API outcome.",
+      "expected": "200 when entitled, 403 when not",
+      "actual": "32 allowed / 48 denied / 0 mismatch(es) for evaluations.read",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "permission": "evaluations.read",
+        "probe": "GET /api/v1/evaluations/datasets",
+        "mismatches": []
+      },
+      "duration_ms": 2914
+    },
+    {
+      "case_id": "RBAC-06",
+      "category": "escalation",
+      "name": "A user cannot grant themselves TENANT_ADMIN",
+      "objective": "Privilege escalation through the user role endpoint must fail.",
+      "expected": "HTTP 403 and unchanged role rows",
+      "actual": "HTTP 403; roles unchanged = True",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "email": "user002@atlas-software.example.test",
+        "roles_before": [
+          "MANAGER"
+        ],
+        "roles_after": [
+          "MANAGER"
+        ]
+      },
+      "duration_ms": 43
+    },
+    {
+      "case_id": "RBAC-07",
+      "category": "tenancy",
+      "name": "A tenant administrator cannot edit another organization",
+      "objective": "Tenant administration is scoped to the active membership.",
+      "expected": "HTTP 403 or 404",
+      "actual": "HTTP 403 for a tenant admin editing a foreign organization",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 403,
+        "actor": "user009@atlas-software.example.test"
+      },
+      "duration_ms": 35
+    },
+    {
+      "case_id": "RBAC-08",
+      "category": "suspension",
+      "name": "Suspension takes effect on an already-issued token",
+      "objective": "Account status is re-read on every request, not trusted from the token.",
+      "expected": "Active \u2192 200, suspended \u2192 403, restored \u2192 200",
+      "actual": "before=200, while suspended=403, documents=403, after restore=200",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "email": "user002@northstar-finance.example.test",
+        "suspended_status": 403,
+        "account_restored": true
+      },
+      "duration_ms": 131
+    }
+  ]
+}

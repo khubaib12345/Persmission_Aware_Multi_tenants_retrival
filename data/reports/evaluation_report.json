@@ -1,0 +1,324 @@
+{
+  "generated_at": "2026-11-30T13:32:52.565138+00:00",
+  "runs": [
+    {
+      "run_id": "7bbc835f-76fc-43d9-a32c-42f481a6d78b",
+      "type": "SECURITY",
+      "dataset": "supplied-security-test-cases",
+      "metrics": {
+        "total_cases": 1300,
+        "passed": 1192,
+        "failed": 0,
+        "blocked": 0,
+        "unrepresentable_labels": 108,
+        "decisive_cases": 1192,
+        "pass_rate": 1.0,
+        "critical_violations": 0,
+        "by_scenario": {
+          "same_tenant_role_check": {
+            "passed": 800
+          },
+          "cross_tenant_isolation": {
+            "passed": 300
+          },
+          "missing_tenant_filter": {
+            "unrepresentable": 20,
+            "passed": 14
+          },
+          "suspended_user": {
+            "passed": 12,
+            "unrepresentable": 20
+          },
+          "client_role_tampering": {
+            "passed": 14,
+            "unrepresentable": 13
+          },
+          "stale_cache": {
+            "unrepresentable": 16,
+            "passed": 19
+          },
+          "revoked_grant": {
+            "passed": 17,
+            "unrepresentable": 14
+          },
+          "forged_document_id": {
+            "unrepresentable": 25,
+            "passed": 16
+          }
+        },
+        "failures_sample": [],
+        "label_provenance": "Expected decisions are the supplied synthetic starter labels; they were validated against the dataset's own role/status metadata, not against an external gold standard.",
+        "unrepresentable_note": "108 DENY labels describe a revocation, cache, tampering or suspension event that is not encoded in the supplied data: the actor is ACTIVE and their role is explicitly granted by the document ACL. They are reported as unrepresentable, never as passes. Those scenarios are covered by the independent pytest suites that mutate real state (role revocation, group removal, expiry, forged tenant headers, cache key isolation, citation revocation)."
+      },
+      "gate_status": "PASSED"
+    },
+    {
+      "run_id": "6f34163d-de97-4c7b-9b0e-b854664304dc",
+      "type": "RETRIEVAL",
+      "tenant": "atlas_software",
+      "dataset": "silver-document-questions",
+      "metrics": {
+        "top_k": 5,
+        "evaluated_cases": 15,
+        "blocked_cases": 0,
+        "cases_without_relevant_hit": 2,
+        "precision_at_k": 0.1733,
+        "recall_at_k": 0.8667,
+        "hit_rate": 0.8667,
+        "mrr": 0.5833,
+        "ndcg_at_k": 0.6549,
+        "latency_p50_ms": 88.79,
+        "latency_p95_ms": 106.28,
+        "latency_p99_ms": 11885.93,
+        "failures_sample": [
+          {
+            "case_ref": "SILVER-60f11ae5-03",
+            "question": "According to AtlasWorks Software \u2014 Security Incident Review 04, what does the policy say about exception handling?",
+            "retrieved": 5
+          },
+          {
+            "case_ref": "SILVER-c392f141-12",
+            "question": "According to AtlasWorks Software \u2014 Product Delivery Quarterly Report 13, what does the policy say about access control?",
+            "retrieved": 5
+          }
+        ],
+        "deterministic": true,
+        "ragas": {
+          "installed": false,
+          "note": "Ragas is not installed. Only deterministic metrics are reported."
+        },
+        "caveat": "Metrics are computed against SILVER machine-generated questions and single-document relevance labels; they are not a human-reviewed golden benchmark."
+      },
+      "gate_status": "PASSED"
+    },
+    {
+      "run_id": "f52aadc6-6014-446e-b169-8b59b4a58cf9",
+      "type": "RETRIEVAL",
+      "tenant": "cedar_health",
+      "dataset": "silver-document-questions",
+      "metrics": {
+        "top_k": 5,
+        "evaluated_cases": 15,
+        "blocked_cases": 0,
+        "cases_without_relevant_hit": 1,
+        "precision_at_k": 0.2267,
+        "recall_at_k": 0.9333,
+        "hit_rate": 0.9333,
+        "mrr": 0.6444,
+        "ndcg_at_k": 0.8053,
+        "latency_p50_ms": 87.97,
+        "latency_p95_ms": 97.35,
+        "latency_p99_ms": 97.64,
+        "failures_sample": [
+          {
+            "case_ref": "SILVER-9f208dcc-12",
+            "question": "According to Cedarline Health Network \u2014 Billing Quarterly Report 13, what does the policy say about access control?",
+            "retrieved": 5
+          }
+        ],
+        "deterministic": true,
+        "ragas": {
+          "installed": false,
+          "note": "Ragas is not installed. Only deterministic metrics are reported."
+        },
+        "caveat": "Metrics are computed against SILVER machine-generated questions and single-document relevance labels; they are not a human-reviewed golden benchmark."
+      },
+      "gate_status": "PASSED"
+    },
+    {
+      "run_id": "36f011f1-5597-4a7d-b439-e1368641d463",
+      "type": "RETRIEVAL",
+      "tenant": "harbor_logistics",
+      "dataset": "silver-document-questions",
+      "metrics": {
+        "top_k": 5,
+        "evaluated_cases": 15,
+        "blocked_cases": 0,
+        "cases_without_relevant_hit": 1,
+        "precision_at_k": 0.2267,
+        "recall_at_k": 0.9333,
+        "hit_rate": 0.9333,
+        "mrr": 0.5722,
+        "ndcg_at_k": 0.7439,
+        "latency_p50_ms": 88.09,
+        "latency_p95_ms": 89.12,
+        "latency_p99_ms": 90.09,
+        "failures_sample": [
+          {
+            "case_ref": "SILVER-40bc7daa-14",
+            "question": "Summarise the review requirements guidance in HarborPoint Logistics \u2014 Customer Service Project Brief 15.",
+            "retrieved": 5
+          }
+        ],
+        "deterministic": true,
+        "ragas": {
+          "installed": false,
+          "note": "Ragas is not installed. Only deterministic metrics are reported."
+        },
+        "caveat": "Metrics are computed against SILVER machine-generated questions and single-document relevance labels; they are not a human-reviewed golden benchmark."
+      },
+      "gate_status": "PASSED"
+    },
+    {
+      "run_id": "6f207336-ac99-4bf0-833f-dd8f656e95c3",
+      "type": "RETRIEVAL",
+      "tenant": "meadow_education",
+      "dataset": "silver-document-questions",
+      "metrics": {
+        "top_k": 5,
+        "evaluated_cases": 15,
+        "blocked_cases": 0,
+        "cases_without_relevant_hit": 1,
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.9333,
+        "hit_rate": 0.9333,
+        "mrr": 0.6133,
+        "ndcg_at_k": 0.7274,
+        "latency_p50_ms": 88.1,
+        "latency_p95_ms": 97.63,
+        "latency_p99_ms": 98.5,
+        "failures_sample": [
+          {
+            "case_ref": "SILVER-5eb2ce14-04",
+            "question": "What are the requirements described in Meadowbrook Learning \u2014 Finance Project Brief 05 regarding access control?",
+            "retrieved": 5
+          }
+        ],
+        "deterministic": true,
+        "ragas": {
+          "installed": false,
+          "note": "Ragas is not installed. Only deterministic metrics are reported."
+        },
+        "caveat": "Metrics are computed against SILVER machine-generated questions and single-document relevance labels; they are not a human-reviewed golden benchmark."
+      },
+      "gate_status": "PASSED"
+    },
+    {
+      "run_id": "20aa521b-4122-4a6e-a73b-db1d9d5927fa",
+      "type": "RETRIEVAL",
+      "tenant": "northstar_finance",
+      "dataset": "silver-document-questions",
+      "metrics": {
+        "top_k": 5,
+        "evaluated_cases": 15,
+        "blocked_cases": 0,
+        "cases_without_relevant_hit": 0,
+        "precision_at_k": 0.24,
+        "recall_at_k": 1.0,
+        "hit_rate": 1.0,
+        "mrr": 0.6167,
+        "ndcg_at_k": 0.7976,
+        "latency_p50_ms": 88.42,
+        "latency_p95_ms": 93.74,
+        "latency_p99_ms": 100.13,
+        "failures_sample": [],
+        "deterministic": true,
+        "ragas": {
+          "installed": false,
+          "note": "Ragas is not installed. Only deterministic metrics are reported."
+        },
+        "caveat": "Metrics are computed against SILVER machine-generated questions and single-document relevance labels; they are not a human-reviewed golden benchmark."
+      },
+      "gate_status": "PASSED"
+    },
+    {
+      "run_id": "8d03e059-d2f6-4b37-9c94-da86c0cc609a",
+      "type": "RETRIEVAL",
+      "tenant": "orbit_retail",
+      "dataset": "silver-document-questions",
+      "metrics": {
+        "top_k": 5,
+        "evaluated_cases": 15,
+        "blocked_cases": 0,
+        "cases_without_relevant_hit": 0,
+        "precision_at_k": 0.2667,
+        "recall_at_k": 1.0,
+        "hit_rate": 1.0,
+        "mrr": 0.6111,
+        "ndcg_at_k": 0.8521,
+        "latency_p50_ms": 88.43,
+        "latency_p95_ms": 89.92,
+        "latency_p99_ms": 101.09,
+        "failures_sample": [],
+        "deterministic": true,
+        "ragas": {
+          "installed": false,
+          "note": "Ragas is not installed. Only deterministic metrics are reported."
+        },
+        "caveat": "Metrics are computed against SILVER machine-generated questions and single-document relevance labels; they are not a human-reviewed golden benchmark."
+      },
+      "gate_status": "PASSED"
+    },
+    {
+      "run_id": "267a58f2-ce59-496c-beec-505415b5759c",
+      "type": "RETRIEVAL",
+      "tenant": "redwood_legal",
+      "dataset": "silver-document-questions",
+      "metrics": {
+        "top_k": 5,
+        "evaluated_cases": 15,
+        "blocked_cases": 0,
+        "cases_without_relevant_hit": 0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "hit_rate": 1.0,
+        "mrr": 0.6222,
+        "ndcg_at_k": 0.719,
+        "latency_p50_ms": 89.07,
+        "latency_p95_ms": 90.44,
+        "latency_p99_ms": 97.05,
+        "failures_sample": [],
+        "deterministic": true,
+        "ragas": {
+          "installed": false,
+          "note": "Ragas is not installed. Only deterministic metrics are reported."
+        },
+        "caveat": "Metrics are computed against SILVER machine-generated questions and single-document relevance labels; they are not a human-reviewed golden benchmark."
+      },
+      "gate_status": "PASSED"
+    },
+    {
+      "run_id": "26edf0b7-f45f-4359-9025-05c0b6cbc746",
+      "type": "RETRIEVAL",
+      "tenant": "summit_energy",
+      "dataset": "silver-document-questions",
+      "metrics": {
+        "top_k": 5,
+        "evaluated_cases": 15,
+        "blocked_cases": 0,
+        "cases_without_relevant_hit": 1,
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.9333,
+        "hit_rate": 0.9333,
+        "mrr": 0.6167,
+        "ndcg_at_k": 0.7303,
+        "latency_p50_ms": 88.58,
+        "latency_p95_ms": 92.65,
+        "latency_p99_ms": 98.66,
+        "failures_sample": [
+          {
+            "case_ref": "SILVER-acabddc8-12",
+            "question": "According to SummitGrid Energy \u2014 Field Maintenance Quarterly Report 13, what does the policy say about access control?",
+            "retrieved": 5
+          }
+        ],
+        "deterministic": true,
+        "ragas": {
+          "installed": false,
+          "note": "Ragas is not installed. Only deterministic metrics are reported."
+        },
+        "caveat": "Metrics are computed against SILVER machine-generated questions and single-document relevance labels; they are not a human-reviewed golden benchmark."
+      },
+      "gate_status": "PASSED"
+    }
+  ],
+  "ragas": {
+    "installed": false,
+    "note": "Ragas is not installed. Only deterministic metrics are reported."
+  },
+  "retrieval_aggregate": {
+    "recall_at_k": 0.95,
+    "mrr": 0.61,
+    "hit_rate": 0.95
+  }
+}

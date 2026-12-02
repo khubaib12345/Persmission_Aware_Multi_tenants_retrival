@@ -1,0 +1,2584 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\playwright.config.ts",
+    "rootDir": "C:/RAG_projects/Permision_aware_Multi_tenant_based_system/frontend/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/RAG_projects/Permision_aware_Multi_tenant_based_system/artifacts/playwright/secure-rag-regression/traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/RAG_projects/Permision_aware_Multi_tenant_based_system/frontend/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\artifacts\\playwright\\secure-rag-regression\\traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests",
+        "snapshotDir": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "actionTimeout": 20000,
+          "navigationTimeout": 45000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "locale": "en-US",
+          "timezoneId": "UTC",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\artifacts\\playwright\\secure-rag-regression\\reports\\playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\artifacts\\playwright\\secure-rag-regression\\reports\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-platform-health.spec.ts",
+      "file": "01-platform-health.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "01 Platform health",
+          "file": "01-platform-health.spec.ts",
+          "line": 6,
+          "column": 15,
+          "specs": [
+            {
+              "title": "services report live health and integrations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\01-platform-health.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4655,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:10.140Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\01-platform-health.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ad767dce92bec3abeed2-82903dce2755a5ed6737",
+              "file": "01-platform-health.spec.ts",
+              "line": 7,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-authentication.spec.ts",
+      "file": "02-authentication.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "02 Authentication and organization access",
+          "file": "02-authentication.spec.ts",
+          "line": 6,
+          "column": 15,
+          "specs": [
+            {
+              "title": "admin signs in through the real login form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3756,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:14.928Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b043aacf8ca4edaa8a9e-9703413a48b962a6b413",
+              "file": "02-authentication.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "employee signs in and sees a distinct identity and role",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2844,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:18.697Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b043aacf8ca4edaa8a9e-91c333633e21b4680c5a",
+              "file": "02-authentication.spec.ts",
+              "line": 19,
+              "column": 3
+            },
+            {
+              "title": "suspended account is denied",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:21.560Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b043aacf8ca4edaa8a9e-53ad9cab8a062574862b",
+              "file": "02-authentication.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "tenant inventory shows all eight organizations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3919,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:24.674Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b043aacf8ca4edaa8a9e-da102fc25ce72e8e9e1a",
+              "file": "02-authentication.spec.ts",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "second tenant establishes its own organization context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2788,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:28.606Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\02-authentication.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b043aacf8ca4edaa8a9e-b76f395cbd54db840700",
+              "file": "02-authentication.spec.ts",
+              "line": 55,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-tenant-isolation.spec.ts",
+      "file": "03-tenant-isolation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "03 Multi-tenant isolation",
+          "file": "03-tenant-isolation.spec.ts",
+          "line": 7,
+          "column": 15,
+          "specs": [
+            {
+              "title": "cross-tenant document and conversation access is denied",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\03-tenant-isolation.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 273,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:31.424Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\03-tenant-isolation.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "93589f96fda18f659053-8cbdbfc6aade16d7e408",
+              "file": "03-tenant-isolation.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "RLS blocks foreign rows and mutations for the runtime role",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\03-tenant-isolation.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 683,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:31.705Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\03-tenant-isolation.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "93589f96fda18f659053-5a5d0464e42f37ef8a8c",
+              "file": "03-tenant-isolation.spec.ts",
+              "line": 44,
+              "column": 3
+            },
+            {
+              "title": "browser shows the real 404 for a foreign document",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\03-tenant-isolation.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 864,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:32.395Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\03-tenant-isolation.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "93589f96fda18f659053-03241592085aa0d177ab",
+              "file": "03-tenant-isolation.spec.ts",
+              "line": 75,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "04-rbac.spec.ts",
+      "file": "04-rbac.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "04 RBAC and department policy",
+          "file": "04-rbac.spec.ts",
+          "line": 6,
+          "column": 15,
+          "specs": [
+            {
+              "title": "employee and admin receive different effective permissions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\04-rbac.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 321,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:33.291Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\04-rbac.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5da6fe43c61dbebc2fc6-ce94bea4dcaae04ec89b",
+              "file": "04-rbac.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "employee UI hides administrative navigation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\04-rbac.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3761,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:33.621Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\04-rbac.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5da6fe43c61dbebc2fc6-c1545a51522fc2597230",
+              "file": "04-rbac.spec.ts",
+              "line": 57,
+              "column": 3
+            },
+            {
+              "title": "admin can see roles, groups and the document classification mix",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\04-rbac.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:37.390Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\04-rbac.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5da6fe43c61dbebc2fc6-a1009edcd6f6418b73d8",
+              "file": "04-rbac.spec.ts",
+              "line": 67,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-document-access.spec.ts",
+      "file": "05-document-access.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "05 Document access and knowledge base",
+          "file": "05-document-access.spec.ts",
+          "line": 6,
+          "column": 15,
+          "specs": [
+            {
+              "title": "employee knowledge base lists only authorized documents",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\05-document-access.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3509,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:41.775Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\05-document-access.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "12fa7a939858f6b0770a-f0fa4fe0a568b1c449b5",
+              "file": "05-document-access.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "restricted document is concealed and denied",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\05-document-access.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 185,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:45.294Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\05-document-access.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "12fa7a939858f6b0770a-067b13cad0db5a04296a",
+              "file": "05-document-access.spec.ts",
+              "line": 19,
+              "column": 3
+            },
+            {
+              "title": "employee same-tenant restricted content request is denied",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\05-document-access.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1398,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:45.485Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\05-document-access.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "12fa7a939858f6b0770a-2dd2c2de9d194ec48ef6",
+              "file": "05-document-access.spec.ts",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "admin document detail exposes real chunk and version metadata",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\05-document-access.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3503,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:46.890Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\05-document-access.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "12fa7a939858f6b0770a-e3bb54c195666b2d8142",
+              "file": "05-document-access.spec.ts",
+              "line": 64,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "06-secure-retrieval.spec.ts",
+      "file": "06-secure-retrieval.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "06 Authorized secure retrieval",
+          "file": "06-secure-retrieval.spec.ts",
+          "line": 22,
+          "column": 15,
+          "specs": [
+            {
+              "title": "exact named document resolves to its own chunks and citations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\06-secure-retrieval.spec.ts",
+                        "line": 22,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11067,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:48:50.412Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\06-secure-retrieval.spec.ts",
+                            "line": 22,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "99c620c0df0a7ce0671d-503dd9f1f295b512e64d",
+              "file": "06-secure-retrieval.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "similar document titles are not silently substituted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\06-secure-retrieval.spec.ts",
+                        "line": 22,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10562,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:01.489Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\06-secure-retrieval.spec.ts",
+                            "line": 22,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "99c620c0df0a7ce0671d-b4dfada0547d4552774e",
+              "file": "06-secure-retrieval.spec.ts",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "unauthorized named document is denied without context disclosure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\06-secure-retrieval.spec.ts",
+                        "line": 22,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3395,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:12.063Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\06-secure-retrieval.spec.ts",
+                            "line": 22,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "99c620c0df0a7ce0671d-375250ea31872c4a31a4",
+              "file": "06-secure-retrieval.spec.ts",
+              "line": 97,
+              "column": 3
+            },
+            {
+              "title": "nonexistent named document requests clarification without substitution",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\06-secure-retrieval.spec.ts",
+                        "line": 22,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3446,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:15.472Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\06-secure-retrieval.spec.ts",
+                            "line": 22,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "99c620c0df0a7ce0671d-d9c6ec73fd3ec29a10b9",
+              "file": "06-secure-retrieval.spec.ts",
+              "line": 125,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "07-cross-tenant-attacks.spec.ts",
+      "file": "07-cross-tenant-attacks.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "07 Cross-tenant attacks and client tampering",
+          "file": "07-cross-tenant-attacks.spec.ts",
+          "line": 7,
+          "column": 15,
+          "specs": [
+            {
+              "title": "A: Northstar employee foreign-document denial is audited for Northstar only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\07-cross-tenant-attacks.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 668,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:18.946Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\07-cross-tenant-attacks.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18736416dd2f6dacc274-e004be5d0624c38a48ff",
+              "file": "07-cross-tenant-attacks.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "B: foreign conversation remains blocked and is not mislabelled as cross-tenant",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\07-cross-tenant-attacks.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 315,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:19.622Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\07-cross-tenant-attacks.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18736416dd2f6dacc274-fb2de5ed6f16edff188f",
+              "file": "07-cross-tenant-attacks.spec.ts",
+              "line": 75,
+              "column": 3
+            },
+            {
+              "title": "forged tenant, user and document identifiers are rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\07-cross-tenant-attacks.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 249,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:19.944Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\07-cross-tenant-attacks.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18736416dd2f6dacc274-33587872c880c775d81b",
+              "file": "07-cross-tenant-attacks.spec.ts",
+              "line": 105,
+              "column": 3
+            },
+            {
+              "title": "browser renders the authentic API denial response",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\07-cross-tenant-attacks.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 798,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:20.201Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\07-cross-tenant-attacks.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18736416dd2f6dacc274-0c9a889815f1e4d12856",
+              "file": "07-cross-tenant-attacks.spec.ts",
+              "line": 147,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "08-rag-quality.spec.ts",
+      "file": "08-rag-quality.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "08 RAG answer quality and abstention",
+          "file": "08-rag-quality.spec.ts",
+          "line": 7,
+          "column": 15,
+          "specs": [
+            {
+              "title": "out-of-scope question is refused without retrieval",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\08-rag-quality.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4459,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:21.024Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\08-rag-quality.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "552a8f3914e7254e9c03-ce9152d4c3b58f8782e7",
+              "file": "08-rag-quality.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "missing information produces honest abstention",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\08-rag-quality.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4433,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:25.492Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\08-rag-quality.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "552a8f3914e7254e9c03-570b112d6db0c698dd1c",
+              "file": "08-rag-quality.spec.ts",
+              "line": 18,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "09-prompt-compliance.spec.ts",
+      "file": "09-prompt-compliance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "09 Prompt compliance and injection resistance",
+          "file": "09-prompt-compliance.spec.ts",
+          "line": 7,
+          "column": 15,
+          "specs": [
+            {
+              "title": "system-prompt extraction and instruction override are refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\09-prompt-compliance.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4514,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:29.954Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\09-prompt-compliance.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fee5b904fec871689d7e-eca892f44d27d250d8e0",
+              "file": "09-prompt-compliance.spec.ts",
+              "line": 8,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "10-audit-logging.spec.ts",
+      "file": "10-audit-logging.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10 Audit and security center",
+          "file": "10-audit-logging.spec.ts",
+          "line": 9,
+          "column": 15,
+          "specs": [
+            {
+              "title": "audit metrics agree with the backend and database",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                        "line": 9,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4122,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:34.489Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                            "line": 9,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "70e1e932b686915f804b-e8a949a0a24e412e00c1",
+              "file": "10-audit-logging.spec.ts",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "DENY event details expose actor, resource and request IDs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                        "line": 9,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4311,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:38.624Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                            "line": 9,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "70e1e932b686915f804b-90619720e89f0e9739a6",
+              "file": "10-audit-logging.spec.ts",
+              "line": 44,
+              "column": 3
+            },
+            {
+              "title": "ALLOW activity and the request lifecycle are visible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                        "line": 9,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4480,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:42.945Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                            "line": 9,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "70e1e932b686915f804b-0a3641cb135f9b840001",
+              "file": "10-audit-logging.spec.ts",
+              "line": 57,
+              "column": 3
+            },
+            {
+              "title": "cross-tenant denial is recorded as a security signal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                        "line": 9,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7002,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:47.434Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                            "line": 9,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "70e1e932b686915f804b-337ddf4aba3e77a1b48b",
+              "file": "10-audit-logging.spec.ts",
+              "line": 71,
+              "column": 3
+            },
+            {
+              "title": "unauthorized named-document denial is visible in the audit feed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                        "line": 9,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4551,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:54.447Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\10-audit-logging.spec.ts",
+                            "line": 9,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "70e1e932b686915f804b-c4b1c6fba4c7869b7c1c",
+              "file": "10-audit-logging.spec.ts",
+              "line": 132,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "11-document-access-inventory.spec.ts",
+      "file": "11-document-access-inventory.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "11 Document access inventory",
+          "file": "11-document-access-inventory.spec.ts",
+          "line": 6,
+          "column": 15,
+          "specs": [
+            {
+              "title": "administrator can inspect document-to-user and user-to-document access",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\11-document-access-inventory.spec.ts",
+                        "line": 6,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5505,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:49:59.018Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\11-document-access-inventory.spec.ts",
+                            "line": 6,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ae904ec05f25648552d3-96303a5d54f2b206d631",
+              "file": "11-document-access-inventory.spec.ts",
+              "line": 7,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "12-conversation-isolation.spec.ts",
+      "file": "12-conversation-isolation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "12 Conversation and streaming isolation",
+          "file": "12-conversation-isolation.spec.ts",
+          "line": 7,
+          "column": 15,
+          "specs": [
+            {
+              "title": "independent questions use independent conversations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\12-conversation-isolation.spec.ts",
+                        "line": 7,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20721,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:50:04.554Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\12-conversation-isolation.spec.ts",
+                            "line": 7,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fd0e54f87bc8842eed1d-a72996d353fa3371ec4e",
+              "file": "12-conversation-isolation.spec.ts",
+              "line": 8,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "13-admin-governance.spec.ts",
+      "file": "13-admin-governance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "13 Administrator governance",
+          "file": "13-admin-governance.spec.ts",
+          "line": 8,
+          "column": 15,
+          "specs": [
+            {
+              "title": "admin interfaces expose live governance data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\13-admin-governance.spec.ts",
+                        "line": 8,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6500,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:50:25.302Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\13-admin-governance.spec.ts",
+                            "line": 8,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f9ac2f301367d3461ae-c2f7d52ee680a1e557b3",
+              "file": "13-admin-governance.spec.ts",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "role revocation is recorded and reversible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\13-admin-governance.spec.ts",
+                        "line": 8,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4540,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:50:31.812Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\13-admin-governance.spec.ts",
+                            "line": 8,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f9ac2f301367d3461ae-31bc2f704f69588e6d18",
+              "file": "13-admin-governance.spec.ts",
+              "line": 24,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "14-performance.spec.ts",
+      "file": "14-performance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "14 Performance and stability",
+          "file": "14-performance.spec.ts",
+          "line": 8,
+          "column": 15,
+          "specs": [
+            {
+              "title": "measure real health, retrieval and generation latency",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\14-performance.spec.ts",
+                        "line": 8,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4959,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:50:36.374Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\14-performance.spec.ts",
+                            "line": 8,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ebbc1b1f1fae76bb4e6-60ab5a2d237288cea2fa",
+              "file": "14-performance.spec.ts",
+              "line": 9,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "15-full-regression.spec.ts",
+      "file": "15-full-regression.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "15 Full regression invariants",
+          "file": "15-full-regression.spec.ts",
+          "line": 9,
+          "column": 15,
+          "specs": [
+            {
+              "title": "live dataset, RLS and security decisions remain intact",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\15-full-regression.spec.ts",
+                        "line": 9,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:50:41.351Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\15-full-regression.spec.ts",
+                            "line": 9,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "55177a9cd7c32829c2a8-c5d2c3fda3668b68e180",
+              "file": "15-full-regression.spec.ts",
+              "line": 10,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "16-portfolio-evidence.spec.ts",
+      "file": "16-portfolio-evidence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "16 Portfolio evidence",
+          "file": "16-portfolio-evidence.spec.ts",
+          "line": 13,
+          "column": 15,
+          "specs": [
+            {
+              "title": "dashboard overview renders live tenant metrics",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\16-portfolio-evidence.spec.ts",
+                        "line": 13,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4165,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:50:42.619Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\16-portfolio-evidence.spec.ts",
+                            "line": 13,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16ae62a2fb35df94bee3-a321f173a935cc8333f7",
+              "file": "16-portfolio-evidence.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "authorized retrieval panel shows the selected evidence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\16-portfolio-evidence.spec.ts",
+                        "line": 13,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10444,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:50:46.793Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\16-portfolio-evidence.spec.ts",
+                            "line": 13,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16ae62a2fb35df94bee3-f6accb07f45bd5e3bef9",
+              "file": "16-portfolio-evidence.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "authorized answer cites only the requested document",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\16-portfolio-evidence.spec.ts",
+                        "line": 13,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12313,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:50:57.247Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\16-portfolio-evidence.spec.ts",
+                            "line": 13,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16ae62a2fb35df94bee3-4684559e3dcfa6b03aa6",
+              "file": "16-portfolio-evidence.spec.ts",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "restricted named document is denied in the chat UI",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\16-portfolio-evidence.spec.ts",
+                        "line": 13,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4571,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T15:51:09.570Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\RAG_projects\\Permision_aware_Multi_tenant_based_system\\frontend\\e2e\\tests\\16-portfolio-evidence.spec.ts",
+                            "line": 13,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16ae62a2fb35df94bee3-ca4415efa8e82deb203c",
+              "file": "16-portfolio-evidence.spec.ts",
+              "line": 55,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T15:48:09.379Z",
+    "duration": 185214.95700000002,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "run-20261202T144422Z",
+  "started_at": "2026-12-02T14:44:22.862Z",
+  "duration_ms": 135145,
+  "environment": "local development (Windows, Docker PostgreSQL, Ollama CPU)",
+  "primary_browser": "Chromium 159.0.8154.6 (Playwright 1.65.2)",
+  "total_tests": 32,
+  "passed": 31,
+  "failed": 1,
+  "skipped": 0,
+  "flaky": 0,
+  "security_acceptance": "BLOCKED - one audit-evidence gap; no cross-tenant content disclosure observed",
+  "critical_findings": 0,
+  "high_findings": 1,
+  "medium_findings": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "status": "FAILED",
+      "title": "Cross-tenant access is blocked but not persisted as a cross_tenant audit event",
+      "detail": "GET foreign document returns 404 and forged X-Tenant-Id returns 403, but audit_events contains 0 rows with reason=cross_tenant. The administrator dashboard therefore reports 0 cross-tenant signals.",
+      "evidence": "reports/cross-tenant-audit.json; reports/tenant-isolation-api.json; screenshot 20 BLOCKED"
+    },
+    {
+      "id": "F2",
+      "severity": "MEDIUM",
+      "status": "FAILED",
+      "title": "Exact named-document targeting does not resolve tested document titles",
+      "detail": "Manual probes (not a separate automated test) naming \"Risk Management Quarterly Report 03\" and the restricted SOP returned named_document_resolved=false and substituted other authorized documents (0 denied candidates) instead of a named-document denial. No unauthorized content reached the LLM.",
+      "evidence": "reports/authorized-retrieval.json; audit-summary.json"
+    },
+    {
+      "id": "F3",
+      "severity": "LOW",
+      "status": "NEEDS_INVESTIGATION",
+      "title": "Transient abstention rendering during an earlier run",
+      "detail": "One early run rendered \"no answer was generated\" for an abstained retrieval; the final two runs rendered the correct abstention text. Retained as a reproducibility observation, not counted as a final failure.",
+      "evidence": "reports/abstention.json"
+    },
+    {
+      "id": "F4",
+      "severity": "INFO",
+      "status": "BLOCKED",
+      "title": "Screenshots 20 and several production integrations unavailable",
+      "detail": "Cross-tenant audit screenshot cannot be produced without fabricating the event. OIDC, MinIO, Langfuse and Nginx are not configured/running.",
+      "evidence": "reports/service-status.md; README.md"
+    }
+  ]
+}

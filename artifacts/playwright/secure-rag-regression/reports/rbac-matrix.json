@@ -1,0 +1,40 @@
+{
+  "employee": {
+    "email": "user001@northstar-finance.example.test",
+    "roles": [
+      "EMPLOYEE"
+    ],
+    "permissions": [
+      "documents.read",
+      "documents.read.confidential",
+      "documents.upload"
+    ],
+    "visible_documents": 13,
+    "restricted_content_status": 404
+  },
+  "admin": {
+    "email": "user009@northstar-finance.example.test",
+    "roles": [
+      "TENANT_ADMIN"
+    ],
+    "permissions": [
+      "audit.read",
+      "documents.delete",
+      "documents.manage_access",
+      "documents.read",
+      "documents.read.confidential",
+      "documents.read.restricted",
+      "documents.update",
+      "documents.upload",
+      "evaluations.read",
+      "evaluations.run",
+      "retrieval.inspect",
+      "roles.manage",
+      "tenant.manage",
+      "users.manage",
+      "users.read"
+    ],
+    "visible_documents": 25,
+    "restricted_content_status": 200
+  }
+}

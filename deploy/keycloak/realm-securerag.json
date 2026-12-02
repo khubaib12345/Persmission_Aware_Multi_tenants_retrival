@@ -1,0 +1,78 @@
+{
+  "realm": "securerag",
+  "enabled": true,
+  "displayName": "SecureRAG Enterprise",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 28800,
+  "roles": {
+    "realm": [
+      { "name": "platform-admin", "description": "Provisioning and cross-tenant operations" },
+      { "name": "tenant-admin", "description": "Administers one organization" },
+      { "name": "member", "description": "Standard employee" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "securerag-api",
+      "name": "SecureRAG API",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": { "pkce.code.challenge.method": "S256" },
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "http://127.0.0.1:5173/*",
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:8080"
+      ],
+      "protocolMappers": [
+        {
+          "name": "securerag-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "securerag-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "email",
+            "claim.name": "email",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "demo.admin",
+      "email": "user009@northstar-finance.example.test",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Demo",
+      "lastName": "Administrator",
+      "credentials": [{ "type": "password", "value": "ChangeMe!Dev123", "temporary": false }],
+      "realmRoles": ["member"]
+    }
+  ],
+  "comment": "Development realm import. Application roles and document permissions are resolved from PostgreSQL, never from Keycloak roles. AUTH_MODE=oidc and this import have NOT been verified end-to-end in this environment."
+}

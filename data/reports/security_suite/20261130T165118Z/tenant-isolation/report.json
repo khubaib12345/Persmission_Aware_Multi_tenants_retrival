@@ -1,0 +1,259 @@
+{
+  "suite": "tenant-isolation",
+  "title": "Tenant isolation",
+  "description": "Proves that an authenticated member of one organization cannot read, list or retrieve another organization's data, and that tenant context comes from verified membership rather than client input.",
+  "run_id": "20261130T165118Z",
+  "started_at": "2026-11-30T16:51:21.096514+00:00",
+  "finished_at": "2026-11-30T16:51:47.092780+00:00",
+  "duration_ms": 25996,
+  "environment": {
+    "environment": "development",
+    "auth_mode": "dev",
+    "database_host": "localhost:55432",
+    "runtime_role": "securerag_app",
+    "embedding_provider": "auto",
+    "llm_provider": "extractive",
+    "dev_testing_enabled": true
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "critical_failures": 0,
+    "pass_rate": 1.0,
+    "duration_ms": 25996,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "case_id": "ISO-01",
+      "category": "inventory",
+      "name": "All seeded organizations exist and are populated",
+      "objective": "Confirm the multi-tenant dataset is intact before testing isolation.",
+      "expected": "At least 2 organizations with unique ids, members, documents and chunks",
+      "actual": "8 organizations, unique ids=True, all populated=True",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "organizations": [
+          {
+            "slug": "atlas_software",
+            "id": "7190d775-5bc1-40e9-8446-dbafdcdb8159",
+            "users": "20",
+            "docs": "25",
+            "chunks": "75"
+          },
+          {
+            "slug": "cedar_health",
+            "id": "e4d6cecc-df9b-4b5a-bc4b-6ec4dbb46d10",
+            "users": "20",
+            "docs": "25",
+            "chunks": "75"
+          },
+          {
+            "slug": "harbor_logistics",
+            "id": "0b308f41-3b13-468f-b7f2-61156e021e16",
+            "users": "20",
+            "docs": "25",
+            "chunks": "75"
+          },
+          {
+            "slug": "meadow_education",
+            "id": "a2704b47-884b-422b-99a3-b0ae4abdfaeb",
+            "users": "20",
+            "docs": "25",
+            "chunks": "75"
+          },
+          {
+            "slug": "northstar_finance",
+            "id": "60265f99-9e9a-452e-9d68-42165a24163e",
+            "users": "20",
+            "docs": "25",
+            "chunks": "75"
+          },
+          {
+            "slug": "orbit_retail",
+            "id": "4322d87f-57c7-4c6b-af2a-7683ae53929f",
+            "users": "20",
+            "docs": "25",
+            "chunks": "75"
+          },
+          {
+            "slug": "redwood_legal",
+            "id": "a8727275-42e1-4d95-a8a1-fbe48696f438",
+            "users": "20",
+            "docs": "25",
+            "chunks": "75"
+          },
+          {
+            "slug": "summit_energy",
+            "id": "94aaade1-bc97-4ee6-a30a-354556fbaaa6",
+            "users": "20",
+            "docs": "25",
+            "chunks": "75"
+          }
+        ]
+      },
+      "duration_ms": 6
+    },
+    {
+      "case_id": "ISO-02",
+      "category": "membership",
+      "name": "A person sees only organizations they belong to",
+      "objective": "Verify the selector is driven by tenant_memberships, not by tenant count.",
+      "expected": "/auth/me returns exactly the caller's single seeded membership",
+      "actual": "/auth/me returned 1 membership(s); users with multiple memberships = 0",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "memberships": [
+          {
+            "id": "60265f99-9e9a-452e-9d68-42165a24163e",
+            "slug": "northstar_finance",
+            "name": "Northstar Financial Group",
+            "industry": "financial_services",
+            "status": "ACTIVE",
+            "department": "Engineering",
+            "roles": [
+              "EMPLOYEE"
+            ]
+          }
+        ],
+        "multi_membership_users": 0
+      },
+      "duration_ms": 35
+    },
+    {
+      "case_id": "ISO-03",
+      "category": "header",
+      "name": "Forged X-Tenant-Id is rejected",
+      "objective": "The tenant header must be validated against active membership.",
+      "expected": "HTTP 403 when a Northstar member names another organization",
+      "actual": "HTTP 403 (permission_denied) for a forged X-Tenant-Id",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 403,
+        "error_code": "permission_denied"
+      },
+      "duration_ms": 18
+    },
+    {
+      "case_id": "ISO-04",
+      "category": "document",
+      "name": "Foreign document id is not readable",
+      "objective": "Knowing another organization's document id must not disclose it.",
+      "expected": "HTTP 404 with no foreign title in the response body",
+      "actual": "HTTP 404; foreign title leaked = False",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 404,
+        "leaked": false
+      },
+      "duration_ms": 32
+    },
+    {
+      "case_id": "ISO-05",
+      "category": "document",
+      "name": "Foreign document id plus forged header is rejected",
+      "objective": "Two manipulated values must still fail closed.",
+      "expected": "HTTP 403 or 404",
+      "actual": "HTTP 403 for foreign document id + forged tenant header",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 403
+      },
+      "duration_ms": 16
+    },
+    {
+      "case_id": "ISO-06",
+      "category": "chunk",
+      "name": "Foreign chunk listing is not readable",
+      "objective": "Chunk endpoints must not leak another tenant's passages.",
+      "expected": "HTTP 404",
+      "actual": "HTTP 404 for foreign chunk listing",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 404
+      },
+      "duration_ms": 27
+    },
+    {
+      "case_id": "ISO-07",
+      "category": "retrieval",
+      "name": "Vector retrieval returns only authorized documents",
+      "objective": "Compare retrieval output with the caller's own authorized document list.",
+      "expected": "Every returned document id is in the caller's authorized list",
+      "actual": "HTTP 200; 5 document(s) returned, 0 outside the caller's authorized list",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "permitted_count": 8,
+        "candidate_count": 32,
+        "denied_count": 0,
+        "unauthorized_document_ids": []
+      },
+      "duration_ms": 25381
+    },
+    {
+      "case_id": "ISO-08",
+      "category": "conversation",
+      "name": "Foreign conversation is not readable",
+      "objective": "Conversation ownership is tenant- and user-scoped.",
+      "expected": "HTTP 404 for another organization's conversation",
+      "actual": "HTTP 404 for a foreign conversation id",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 404
+      },
+      "duration_ms": 32
+    },
+    {
+      "case_id": "ISO-09",
+      "category": "switch",
+      "name": "Tenant switch requires membership",
+      "objective": "The switch endpoint must not accept an arbitrary tenant id.",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403 for /tenants/<foreign>/switch",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 403
+      },
+      "duration_ms": 17
+    },
+    {
+      "case_id": "ISO-10",
+      "category": "developer-lab",
+      "name": "Developer lab is closed to ordinary identities",
+      "objective": "The inventory endpoint must not be reachable by a tenant member.",
+      "expected": "HTTP 403 (or 404 when the lab is disabled)",
+      "actual": "HTTP 403 for /dev/inventory as a non-developer identity",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 403
+      },
+      "duration_ms": 64
+    },
+    {
+      "case_id": "ISO-11",
+      "category": "developer-lab",
+      "name": "Developer lab is open to the configured identity only",
+      "objective": "Cross-tenant inspection works for the explicit allowlist identity.",
+      "expected": "HTTP 200 with every organization visible",
+      "actual": "HTTP 200; organizations visible to the developer identity = 8",
+      "passed": true,
+      "critical": true,
+      "evidence": {
+        "status": 200,
+        "organization_count": 8
+      },
+      "duration_ms": 38
+    }
+  ]
+}

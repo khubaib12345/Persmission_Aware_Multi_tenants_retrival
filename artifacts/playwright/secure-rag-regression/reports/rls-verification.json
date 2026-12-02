@@ -1,0 +1,8 @@
+{
+  "runtime_role": "securerag_app",
+  "policies_tables": 25,
+  "foreign_documents_visible_to_northstar": 0,
+  "foreign_documents_in_database": 25,
+  "pgvector_version": "0.8.7",
+  "server_version": "16.16 (Debian 16.16-1.pgdg12+1)"
+}

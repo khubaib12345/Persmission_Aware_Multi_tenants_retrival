@@ -1,0 +1,170 @@
+# SecureRAG Enterprise — local/production-conscious Docker Compose stack.
+#
+#   docker compose up --build              # db + api + web (http://localhost:8080)
+#   docker compose --profile minio up -d   # add S3-compatible object storage
+#   docker compose --profile oidc up -d    # add Keycloak (AUTH_MODE=oidc)
+#
+# Copy .env.example to .env and change every credential before non-local use.
+name: securerag
+
+x-backend-env: &backend-env
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  LOG_JSON: "true"
+  AUTH_MODE: ${AUTH_MODE:-dev}
+  ALLOW_DEV_AUTH: ${ALLOW_DEV_AUTH:-true}
+  DEV_AUTH_SECRET: ${DEV_AUTH_SECRET:-change-me-development-secret-0123456789}
+  DEV_ISSUER: ${DEV_ISSUER:-securerag-dev}
+  DEV_AUDIENCE: ${DEV_AUDIENCE:-securerag-api}
+  OIDC_ISSUER: ${OIDC_ISSUER:-http://keycloak:8080/realms/securerag}
+  OIDC_AUDIENCE: ${OIDC_AUDIENCE:-securerag-api}
+  DATABASE_URL: postgresql+psycopg://securerag_app:${APP_DB_PASSWORD:-securerag_app_password}@db:5432/${POSTGRES_DB:-securerag}
+  DATABASE_ADMIN_URL: postgresql+psycopg://${POSTGRES_USER:-securerag}:${POSTGRES_PASSWORD:-securerag_dev_password}@db:5432/${POSTGRES_DB:-securerag}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+  DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-10}
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+  STORAGE_LOCAL_ROOT: /app/data/storage
+  MINIO_ENDPOINT: minio:9000
+  MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-securerag}
+  MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-securerag_minio_password}
+  MINIO_BUCKET: ${MINIO_BUCKET:-securerag-documents}
+  MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-20971520}
+  EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-auto}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+  EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-384}
+  CHUNK_SIZE_TOKENS: ${CHUNK_SIZE_TOKENS:-800}
+  CHUNK_OVERLAP_TOKENS: ${CHUNK_OVERLAP_TOKENS:-120}
+  RETRIEVAL_TOP_K: ${RETRIEVAL_TOP_K:-8}
+  RETRIEVAL_MIN_SIMILARITY: ${RETRIEVAL_MIN_SIMILARITY:-0.05}
+  RETRIEVAL_CACHE_TTL_SECONDS: ${RETRIEVAL_CACHE_TTL_SECONDS:-0}
+  LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+  LLM_MODEL: ${LLM_MODEL:-llama3.1:8b}
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://freebuff.com/api/v1/paid}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
+  LANGFUSE_ENABLED: ${LANGFUSE_ENABLED:-false}
+  LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+  LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+  LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+  RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+  CHAT_RATE_LIMIT_PER_MINUTE: ${CHAT_RATE_LIMIT_PER_MINUTE:-30}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-securerag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-securerag_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-securerag}
+    ports:
+      - "${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-securerag} -d ${POSTGRES_DB:-securerag}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment: *backend-env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - document_storage:/app/data/storage
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/api/v1/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    profiles: ["oidc"]
+    restart: unless-stopped
+    command: ["start-dev", "--import-realm", "--http-port=8080"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:-change-me-keycloak}
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "${KEYCLOAK_PORT:-8081}:8080"
+    volumes:
+      - ./deploy/keycloak:/opt/keycloak/data/import:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && echo -e 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q 'UP' <&3"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    profiles: ["minio"]
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-securerag}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-securerag_minio_password}
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "mc ready local || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    profiles: ["minio"]
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint:
+      - sh
+      - -c
+      - >
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" &&
+        mc mb --ignore-existing local/${MINIO_BUCKET:-securerag-documents} &&
+        mc anonymous set none local/${MINIO_BUCKET:-securerag-documents}
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-securerag}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-securerag_minio_password}
+
+volumes:
+  pgdata:
+  document_storage:
+  minio_data:
